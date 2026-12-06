@@ -373,10 +373,13 @@ class InvoiceApp {
           <label>${i === 0 ? 'Unit Price' : ''}</label>
           <input type="number" data-field="price" data-idx="${i}" min="0" step="any" placeholder="0.00" value="${item.price}">
         </div>
-        <button class="btn-remove" data-idx="${i}" title="Remove">✕</button>
+        <button class="btn-remove" type="button" data-idx="${i}" title="Remove item" aria-label="Remove item">
+          <i data-lucide="x" class="icon-sm"></i>
+        </button>
       `;
       container.appendChild(row);
     });
+    this.refreshIcons();
   }
 
   // ── RENDER PREVIEW ─────────────────────────────────────────
@@ -495,11 +498,12 @@ class InvoiceApp {
         <strong>Thank you for your order!</strong>
       </div>
 
-      ${payment ? `<div class="doc-payment-footer">💳 ${this.escapeHTML(payment)}</div>` : ''}
+      ${payment ? `<div class="doc-payment-footer"><i data-lucide="credit-card" class="icon"></i> ${this.escapeHTML(payment)}</div>` : ''}
     `;
 
     const typeLabel = document.getElementById('preview-type-label');
     if (typeLabel) typeLabel.textContent = this.state.docType;
+    this.refreshIcons();
   }
 
   // ── HELPERS ────────────────────────────────────────────────
