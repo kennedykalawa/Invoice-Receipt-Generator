@@ -778,6 +778,7 @@ body {
   }
   body {
     background: white;
+    color: #1a1f2e;
     margin: 1.6cm;
   }
   .form-card,
@@ -789,6 +790,20 @@ body {
   .theme-toggle,
   .track-pill { display: none !important; }
   .cols { display: block; }
-  .preview-card { box-shadow: none; border-radius: 0; }
-  #doc-output { padding: 0; }
+  .preview-card {
+    background: #ffffff;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  #doc-output,
+  [data-theme="dark"] #doc-output {
+    padding: 0;
+    color: #1a1f2e;
+    background: #ffffff;
+  }
+  [data-theme="dark"] .doc-doc-type { color: #ffffff; }
+  [data-theme="dark"] .doc-payment-footer,
+  [data-theme="dark"] .doc-notes {
+    background: #e6f4f2;
+  }
 }
