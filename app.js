@@ -32,7 +32,7 @@ class InvoiceApp {
     // Set today's date if not loaded from persistence
     const dateInput = document.getElementById('doc-date');
     if (!dateInput.value) {
-      dateInput.value = new Date().toISOString().split('T')[0];
+      dateInput.value = this.getLocalDateString();
     }
   }
 
@@ -216,7 +216,7 @@ class InvoiceApp {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `invoice-data-${new Date().toISOString().split('T')[0]}.json`;
+    a.download = `invoice-data-${this.getLocalDateString()}.json`;
     a.click();
     URL.revokeObjectURL(url);
   }
