@@ -118,12 +118,14 @@ class InvoiceApp {
     if (genBtn) genBtn.addEventListener('click', () => {
       this.renderPreview();
       this.trackDocument();
+      this.maybeIncrementDocNumber();
     });
 
     const printBtn = document.querySelector('.btn-print');
     if (printBtn) printBtn.addEventListener('click', () => {
       this.trackDocument();
       window.print();
+      this.maybeIncrementDocNumber();
     });
 
     // Reset / Export / Import
@@ -528,6 +530,24 @@ class InvoiceApp {
     const total = Math.max(0, subtotal + shipping - discount + taxAmount);
 
     return { shipping, discount, taxRate, taxAmount, subtotal, total, itemCount };
+  }
+
+  bumpDocNumber(current) {
+    const trimmed = (current || '').trim();
+    if (!trimmed) return `${this.state.docType.toUpperCase()}-0002`;
+    const match = trimmed.match(/^(.*?)(\d+)$/);
+    if (!match) return `${trimmed}-2`;
+    const [, prefix, digits] = match;
+    const next = String(parseInt(digits, 10) + 1).padStart(digits.length, '0');
+    return `${prefix}${next}`;
+  }
+
+  maybeIncrementDocNumber() {
+    const autoIncEl = document.getElementById('auto-increment');
+    const docNumEl = document.getElementById('doc-number');
+    if (!autoIncEl || !autoIncEl.checked || !docNumEl) return;
+    docNumEl.value = this.bumpDocNumber(docNumEl.value);
+    this.persistData();
   }
 
   renderPreview() {
