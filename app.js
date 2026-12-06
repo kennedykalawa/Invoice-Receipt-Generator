@@ -294,9 +294,28 @@ class InvoiceApp {
   handleLogo(e) {
     const file = e.target.files[0];
     if (!file) return;
+
+    if (!file.type || !file.type.startsWith('image/')) {
+      alert('Please select a valid image file (PNG, JPG, WEBP, SVG).');
+      e.target.value = '';
+      return;
+    }
+
+    const maxBytes = 1.5 * 1024 * 1024;
+    if (file.size > maxBytes) {
+      alert('Logo image must be smaller than 1.5 MB.');
+      e.target.value = '';
+      return;
+    }
+
     const reader = new FileReader();
     reader.onload = ev => {
-      this.state.logoDataUrl = ev.target.result;
+      const result = ev.target.result;
+      if (!this.isValidLogoDataUrl(result)) {
+        alert('Unsupported image format.');
+        return;
+      }
+      this.state.logoDataUrl = result;
       const prev = document.getElementById('logo-preview');
       if (prev) {
         prev.src = this.state.logoDataUrl;
