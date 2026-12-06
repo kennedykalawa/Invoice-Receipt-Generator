@@ -242,6 +242,18 @@ class InvoiceApp {
     URL.revokeObjectURL(url);
   }
 
+  validateImportedData(data) {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
+    if (!Array.isArray(data.items) || data.items.length === 0) return false;
+    const validItems = data.items.every(
+      it => it && typeof it === 'object' && ('name' in it || 'qty' in it || 'price' in it)
+    );
+    if (!validItems) return false;
+    if (data.logoDataUrl && !this.isValidLogoDataUrl(data.logoDataUrl)) return false;
+    if (data.docType && data.docType !== 'Invoice' && data.docType !== 'Receipt') return false;
+    return true;
+  }
+
   importData(file) {
     const reader = new FileReader();
     reader.onload = (e) => {
