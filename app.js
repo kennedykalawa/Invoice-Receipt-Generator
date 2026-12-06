@@ -8,12 +8,19 @@ class InvoiceApp {
     // 👇 Paste your Google Apps Script Web App URL here
     this.SHEET_URL = 'YOUR_APPS_SCRIPT_URL_HERE';
 
+    this.STORAGE_KEYS = {
+      profile: 'invoice-biz-profile-v1',
+      document: 'invoice-doc-data-v1',
+      legacy: 'invoice-data-v2',
+      theme: 'invoice-theme'
+    };
+
     this.state = {
       docType: 'Invoice',
       logoDataUrl: '',
       items: [{ name: '', qty: 1, price: '' }],
       currentUser: JSON.parse(sessionStorage.getItem('invoice-user')) || { name: 'Anonymous', role: '' },
-      theme: localStorage.getItem('invoice-theme') || 'light',
+      theme: localStorage.getItem(this.STORAGE_KEYS.theme) || 'light',
       trackingActive: false
     };
 
@@ -185,6 +192,37 @@ class InvoiceApp {
   }
 
   // ── DATA PERSISTENCE ───────────────────────────────────────
+  getProfileSnapshot() {
+    return {
+      bizName: document.getElementById('biz-name').value,
+      bizTagline: document.getElementById('biz-tagline').value,
+      bizPhone: document.getElementById('biz-phone').value,
+      bizEmail: document.getElementById('biz-email').value,
+      bizPayment: document.getElementById('biz-payment').value,
+      currency: document.getElementById('currency').value,
+      logoDataUrl: this.state.logoDataUrl
+    };
+  }
+
+  getDocumentSnapshot() {
+    const autoIncEl = document.getElementById('auto-increment');
+    const taxEl = document.getElementById('tax-rate');
+    return {
+      fromName: document.getElementById('from-name').value,
+      toName: document.getElementById('to-name').value,
+      toDetail: document.getElementById('to-detail').value,
+      docDate: document.getElementById('doc-date').value,
+      docNumber: document.getElementById('doc-number').value,
+      shipping: document.getElementById('shipping').value,
+      discount: document.getElementById('discount').value,
+      taxRate: taxEl ? taxEl.value : '',
+      autoIncrement: autoIncEl ? autoIncEl.checked : false,
+      docNotes: document.getElementById('doc-notes').value,
+      items: this.state.items,
+      docType: this.state.docType
+    };
+  }
+
   persistData() {
     const formData = {
       bizName: document.getElementById('biz-name').value,
