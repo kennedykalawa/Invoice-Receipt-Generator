@@ -812,6 +812,10 @@ body {
 
 .modal-skip {
   display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  font-family: inherit;
   text-align: center;
   margin-top: 12px;
   font-size: 13px;
