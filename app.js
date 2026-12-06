@@ -140,6 +140,13 @@ class InvoiceApp {
       });
     }
 
+    const modalRoleInput = document.getElementById('modal-role');
+    if (modalRoleInput) {
+      modalRoleInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') this.submitLogin();
+      });
+    }
+
     const loginModal = document.getElementById('login-modal');
     if (loginModal) {
       loginModal.addEventListener('click', e => {
@@ -579,16 +586,23 @@ class InvoiceApp {
     const modal = document.getElementById('login-modal');
     if (!sessionStorage.getItem('invoice-user')) {
       if (modal) {
-        modal.style.display = 'flex';
+        modal.classList.add('is-open');
         setTimeout(() => {
           const nameInput = document.getElementById('modal-name');
           if (nameInput) nameInput.focus();
-        }, 300);
+        }, 150);
       }
     } else {
-      if (modal) modal.style.display = 'none';
+      if (modal) modal.classList.remove('is-open');
       this.updateTrackingPill(true);
     }
+  }
+
+  closeLoginModal() {
+    const modal = document.getElementById('login-modal');
+    if (modal) modal.classList.remove('is-open');
+    const bizName = document.getElementById('biz-name');
+    if (bizName) bizName.focus();
   }
 
   submitLogin() {
@@ -599,9 +613,7 @@ class InvoiceApp {
     this.state.currentUser = { name, role };
     sessionStorage.setItem('invoice-user', JSON.stringify(this.state.currentUser));
 
-    const modal = document.getElementById('login-modal');
-    if (modal) modal.style.display = 'none';
-
+    this.closeLoginModal();
     this.updateTrackingPill(true);
     this.trackSession('page_open');
   }
@@ -610,9 +622,7 @@ class InvoiceApp {
     this.state.currentUser = { name: 'Anonymous', role: 'Skipped' };
     sessionStorage.setItem('invoice-user', JSON.stringify(this.state.currentUser));
 
-    const modal = document.getElementById('login-modal');
-    if (modal) modal.style.display = 'none';
-
+    this.closeLoginModal();
     this.updateTrackingPill(false);
     this.trackSession('page_open');
   }
