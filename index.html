@@ -58,8 +58,8 @@
           <span class="banner-icon">📊</span>
           <div>
             <strong>One-time setup needed</strong>
-            Open <code style="background:rgba(0,0,0,.08);padding:1px 5px;border-radius:4px;">app.js</code>
-            and replace the <code style="background:rgba(0,0,0,.08);padding:1px 5px;border-radius:4px;">SHEET_URL</code>
+            Open <code class="setup-code">app.js</code>
+            and replace the <code class="setup-code">SHEET_URL</code>
             with your Google Apps Script Web App URL.
           </div>
         </div>
@@ -171,16 +171,16 @@
       <div class="actions">
         <button class="btn-generate" type="button">⚡ Generate</button>
         <button class="btn-print" type="button">🖨️ Print / PDF</button>
-        <button class="btn-reset" id="btn-reset" type="button" onclick="window.app.resetForm()" title="Clear all data" style="background:var(--danger);color:white;border:none;border-radius:12px;padding:13px 20px;font-weight:600;cursor:pointer;">🔄 Reset</button>
+        <button class="btn-reset" id="btn-reset" type="button" onclick="window.app.resetForm()" title="Clear all data">🔄 Reset</button>
       </div>
 
-      <div class="actions" style="margin-top:12px; gap:8px;">
-        <button id="btn-export" type="button" onclick="window.app.exportData()" style="flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--border-color);background:var(--card-bg);color:var(--text-muted);font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">
+      <div class="actions actions-secondary">
+        <button class="btn-secondary" id="btn-export" type="button" onclick="window.app.exportData()">
           📤 Export Data
         </button>
-        <label style="flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--border-color);background:var(--card-bg);color:var(--text-muted);font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">
+        <label class="btn-secondary">
           📥 Import Data
-          <input id="import-input" type="file" accept=".json" style="display:none" onchange="window.app.importData(this.files[0])">
+          <input id="import-input" class="file-input-hidden" type="file" accept=".json" onchange="window.app.importData(this.files[0])">
         </label>
       </div>
     </div>
