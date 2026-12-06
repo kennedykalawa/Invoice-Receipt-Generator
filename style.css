@@ -763,6 +763,16 @@ body {
 
 /* ── PRINT ── */
 @media print {
+  :root,
+  [data-theme="dark"] {
+    --primary: #0d7b6e;
+    --primary-light: #e6f4f2;
+    --card-bg: #ffffff;
+    --text-main: #1a1f2e;
+    --text-muted: #4a5568;
+    --text-dim: #94a3b8;
+    --border-color: #d1dce8;
+  }
   @page {
     margin: 0;
   }
