@@ -439,6 +439,10 @@ class InvoiceApp {
   }
 
   // ── HELPERS ────────────────────────────────────────────────
+  isValidLogoDataUrl(url) {
+    return typeof url === 'string' && /^data:image\/(png|jpe?g|gif|webp|svg\+xml);base64,/i.test(url);
+  }
+
   escapeHTML(str) {
     if (!str) return '';
     const div = document.createElement('div');
