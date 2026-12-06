@@ -627,6 +627,38 @@ body {
   margin-bottom: 18px;
 }
 
+.doc-doc-type-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.doc-doc-type-row .doc-doc-type {
+  margin-bottom: 0;
+}
+
+.doc-status-paid {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .6px;
+}
+
+[data-theme="dark"] .doc-status-paid {
+  background: #052e16;
+  color: #4ade80;
+  border-color: #166534;
+}
+
 [data-theme="dark"] .doc-doc-type { color: #151c2c; }
 
 .doc-order-id { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
@@ -951,5 +983,10 @@ body {
   [data-theme="dark"] .doc-payment-footer,
   [data-theme="dark"] .doc-notes {
     background: #e6f4f2;
+  }
+  [data-theme="dark"] .doc-status-paid {
+    background: #dcfce7;
+    color: #15803d;
+    border-color: #86efac;
   }
 }
