@@ -240,6 +240,10 @@ body {
   box-shadow: 0 4px 24px rgba(0,0,0,0.35);
 }
 
+@media (max-width: 480px) {
+  .form-card { padding: 20px 16px; border-radius: 16px; }
+}
+
 .form-card h2 {
   font-family: 'Playfair Display', serif;
   font-size: 20px;
@@ -522,6 +526,15 @@ body {
   background: rgba(0, 0, 0, .08);
   padding: 1px 5px;
   border-radius: 4px;
+}
+
+@media (max-width: 480px) {
+  .actions:not(.actions-secondary) .btn-generate,
+  .actions:not(.actions-secondary) .btn-print,
+  .actions:not(.actions-secondary) .btn-reset {
+    flex: 1 1 100%;
+    width: 100%;
+  }
 }
 
 /* ── PREVIEW CARD ── */
