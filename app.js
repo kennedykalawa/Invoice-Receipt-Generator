@@ -50,7 +50,7 @@ class InvoiceApp {
     });
 
     // Logo upload
-    const logoInput = document.querySelector('input[type="file"]');
+    const logoInput = document.getElementById('logo-input');
     if (logoInput) logoInput.addEventListener('change', (e) => this.handleLogo(e));
 
     // Form inputs (automatic preview and persistence)
@@ -597,7 +597,3 @@ class InvoiceApp {
 document.addEventListener('DOMContentLoaded', () => {
   window.app = new InvoiceApp();
 });
-
-// Helper for inline HTML calls (backwards compatibility if needed)
-function submitLogin() { window.app.submitLogin(); }
-function skipLogin() { window.app.skipLogin(); }
