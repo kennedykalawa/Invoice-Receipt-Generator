@@ -573,7 +573,7 @@ class InvoiceApp {
 
     const logoHtml = this.isValidLogoDataUrl(this.state.logoDataUrl)
       ? `<img class="doc-logo-img" src="${this.state.logoDataUrl}" alt="logo">`
-      : `<div style="width:72px;height:72px;background:var(--primary);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;margin-bottom:4px;">
+      : `<div class="doc-default-logo">
           <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
             <path d="M18 4C10.268 4 4 10.268 4 18s6.268 14 14 14 14-6.268 14-14S25.732 4 18 4zm0 6v8l5 3"
               stroke="white" stroke-width="2.5" stroke-linecap="round"/>
@@ -598,13 +598,13 @@ class InvoiceApp {
       </div>` : '';
 
     const shippingRow = shipping > 0
-      ? `<tr><td style="color:var(--text-muted)">Shipping</td><td>${this.formatCurrency(shipping, currency)}</td></tr>`
-      : `<tr><td style="color:var(--text-muted)">Shipping</td><td>FREE</td></tr>`;
+      ? `<tr><td class="doc-totals-label">Shipping</td><td>${this.formatCurrency(shipping, currency)}</td></tr>`
+      : `<tr><td class="doc-totals-label">Shipping</td><td>FREE</td></tr>`;
     const discountRow = discount > 0
-      ? `<tr><td style="color:var(--text-muted)">Discount</td><td>-${this.formatCurrency(discount, currency)}</td></tr>`
+      ? `<tr><td class="doc-totals-label">Discount</td><td>-${this.formatCurrency(discount, currency)}</td></tr>`
       : '';
     const taxRow = taxRate > 0
-      ? `<tr><td style="color:var(--text-muted)">Tax / VAT (${taxRate}%)</td><td>${this.formatCurrency(taxAmount, currency)}</td></tr>`
+      ? `<tr><td class="doc-totals-label">Tax / VAT (${taxRate}%)</td><td>${this.formatCurrency(taxAmount, currency)}</td></tr>`
       : '';
     const totalLabel = isReceipt ? 'Amount Paid' : 'Amount Due';
     const paidBadge = isReceipt
@@ -658,7 +658,7 @@ class InvoiceApp {
       </div>
 
       <table class="doc-totals">
-        <tr><td style="color:var(--text-muted)">${itemCount} Item${itemCount !== 1 ? 's' : ''}</td><td>${this.formatCurrency(subtotal, currency)}</td></tr>
+        <tr><td class="doc-totals-label">${itemCount} Item${itemCount !== 1 ? 's' : ''}</td><td>${this.formatCurrency(subtotal, currency)}</td></tr>
         ${shippingRow}
         ${discountRow}
         ${taxRow}
