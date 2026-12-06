@@ -39,19 +39,32 @@ function doGet(e) {
   try {
     if (e.parameter && e.parameter.data) {
       const slim = JSON.parse(decodeURIComponent(e.parameter.data));
-      // Reconstruct a minimal payload from the slim GET data
-      const data = {
-        type: slim.t || 'session',
-        event: slim.e || 'ping',
-        user: slim.u || 'Anonymous',
-        role: '',
-        device: 'Unknown (beacon fallback)',
-        browser: 'Unknown',
-        timestamp: slim.ts || new Date().toISOString(),
-      };
+      const data = slim.t === 'document'
+        ? {
+            type: 'document',
+            event: slim.e || 'generated',
+            user: slim.u || 'Anonymous',
+            role: '',
+            docType: slim.dt || 'Invoice',
+            docNumber: slim.dn || 'N/A',
+            business: slim.b || 'Unnamed',
+            client: slim.c || 'Unknown',
+            itemCount: slim.ic || 0,
+            total: slim.tot || 0,
+            currency: slim.cur || 'KSh',
+            timestamp: slim.ts || new Date().toISOString(),
+          }
+        : {
+            type: slim.t || 'session',
+            event: slim.e || 'ping',
+            user: slim.u || 'Anonymous',
+            role: '',
+            device: 'Unknown (beacon fallback)',
+            browser: 'Unknown',
+            timestamp: slim.ts || new Date().toISOString(),
+          };
       handleData(data);
     }
-    // Return a 1x1 transparent GIF so the image load succeeds
     return ContentService
       .createTextOutput('ok')
       .setMimeType(ContentService.MimeType.TEXT);
