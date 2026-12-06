@@ -111,6 +111,12 @@ class InvoiceApp {
     });
 
     // Login modal
+    const modalSubmitBtn = document.getElementById('modal-submit');
+    if (modalSubmitBtn) modalSubmitBtn.addEventListener('click', () => this.submitLogin());
+
+    const modalSkipBtn = document.getElementById('modal-skip');
+    if (modalSkipBtn) modalSkipBtn.addEventListener('click', () => this.skipLogin());
+
     const modalNameInput = document.getElementById('modal-name');
     if (modalNameInput) {
       modalNameInput.addEventListener('keydown', e => {
