@@ -413,6 +413,10 @@ body {
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   box-shadow: 0 4px 14px rgba(13,123,110,.3);
   transition: transform .15s, box-shadow .15s;
 }
@@ -432,6 +436,10 @@ body {
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   box-shadow: 0 4px 14px rgba(244,163,0,.25);
   transition: transform .15s;
 }
@@ -676,6 +684,10 @@ body {
   font-size: 13px;
   text-align: center;
   font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 [data-theme="dark"] .doc-payment-footer {
