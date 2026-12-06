@@ -475,6 +475,16 @@ body {
   color: var(--primary);
 }
 
+.file-input-hidden {
+  display: none;
+}
+
+.setup-code {
+  background: rgba(0, 0, 0, .08);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
 /* ── PREVIEW CARD ── */
 .preview-card {
   background: #ffffff;
