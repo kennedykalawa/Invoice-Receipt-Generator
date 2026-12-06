@@ -140,6 +140,20 @@ class InvoiceApp {
       });
     }
 
+    const loginModal = document.getElementById('login-modal');
+    if (loginModal) {
+      loginModal.addEventListener('click', e => {
+        if (e.target === loginModal) this.skipLogin();
+      });
+    }
+
+    document.addEventListener('keydown', e => {
+      const modal = document.getElementById('login-modal');
+      if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) {
+        this.skipLogin();
+      }
+    });
+
     // Window events
     window.addEventListener('load', () => this.trackSession('page_open'));
   }
