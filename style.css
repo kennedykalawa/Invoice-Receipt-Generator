@@ -772,6 +772,24 @@ body {
   border-color: var(--danger);
 }
 
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  margin-top: 6px;
+  margin-bottom: 14px;
+}
+
+.checkbox-field input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
 /* ── SETUP BANNER ── */
 .setup-banner {
   background: linear-gradient(135deg, #fff3cd, #ffe8a0);
