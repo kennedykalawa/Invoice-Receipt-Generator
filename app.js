@@ -456,7 +456,7 @@ class InvoiceApp {
       minimumFractionDigits: 0,
       maximumFractionDigits: 2
     }).format(val);
-    return `${symbol} ${formatted}`;
+    return `${this.escapeHTML(symbol)} ${formatted}`;
   }
 
   // ── TRACKING ───────────────────────────────────────────────
