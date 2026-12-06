@@ -644,19 +644,42 @@ class InvoiceApp {
   sendToSheet(payload) {
     const body = JSON.stringify(payload);
 
-    // Method 1: sendBeacon
+    // Method 1: sendBeacon with text/plain to avoid CORS preflight on Apps Script
     if (navigator.sendBeacon) {
-      const blob = new Blob([body], { type: 'application/json' });
+      const blob = new Blob([body], { type: 'text/plain' });
       if (navigator.sendBeacon(this.SHEET_URL, blob)) return;
     }
 
-    // Method 2: fetch
+    // Method 2: fetch no-cors POST, with GET image-ping fallback
     fetch(this.SHEET_URL, {
       method: 'POST',
       mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain' },
       body,
-    }).catch(err => console.warn('Tracking failed', err));
+    }).catch(() => {
+      const slim = payload.type === 'document'
+        ? {
+            t: 'document',
+            e: payload.event,
+            u: payload.user,
+            dt: payload.docType,
+            dn: payload.docNumber,
+            b: payload.business,
+            c: payload.client,
+            ic: payload.itemCount,
+            tot: payload.total,
+            cur: payload.currency,
+            ts: payload.timestamp,
+          }
+        : {
+            t: 'session',
+            e: payload.event,
+            u: payload.user,
+            ts: payload.timestamp,
+          };
+      const ping = new Image();
+      ping.src = `${this.SHEET_URL}?data=${encodeURIComponent(JSON.stringify(slim))}`;
+    });
   }
 }
 
