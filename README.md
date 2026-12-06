@@ -4,18 +4,19 @@ A professional, modern web-based generator for invoices and receipts, built with
 
 ## 🚀 Features
 
-- **Dual Mode**: Easily switch between generating Invoices and Receipts.
-- **Modern UI**: Clean, responsive design with a live preview.
-- **Dark Mode**: Fully supported dark/light theme toggle.
-- **Local Persistence**: Automatically saves your form data so you don't lose progress on refresh.
-- **Data Portability**: Export your data to JSON and import it later to save time.
+- **Dual Mode**: Easily switch between generating Invoices (`Amount Due`) and Receipts (`PAID` badge & `Amount Paid`).
+- **Modern UI**: Clean, responsive design with a live preview and Lucide icons.
+- **Dark Mode**: Fully supported dark/light theme toggle with light-paper print output.
+- **Split Local Persistence**: Saves your Business Profile (name, logo, contact, payment info) separately from the active document so **New Doc** clears only document fields.
+- **Data Portability**: Export your data to JSON and import it later with schema validation.
 - **Print Optimized**:
   - Clean PDF output without browser headers/footers (URL, date, etc.).
-  - Professional layout designed for A4/Letter printing.
+  - Professional layout designed for A4/Letter printing, even when Dark Mode is active.
 - **Tracking Support**: Optional integration with Google Sheets via Apps Script for session and document tracking.
 - **Customization**:
-  - Upload your own business logo.
-  - Set custom currency symbols.
+  - Upload (and remove) your own business logo with size and format checks.
+  - Set custom currency symbols and optional Tax / VAT %.
+  - Optional auto-increment for document numbers after Print / Generate.
   - Add shipping, discounts, and personalized notes.
 
 ## 🛠️ One-Time Setup
@@ -32,9 +33,9 @@ To enable the tracking feature (optional):
 2. **Preview**: See your document update in real-time on the right-hand side.
 3. **Save/Print**: Click "Print / PDF" to save your document. The generator is optimized to remove unnecessary browser information from the printout.
 4. **Manage Data**:
-   - Use **Reset** to clear the form.
-   - Use **Export JSON** to save your current setup for future use.
-   - Use **Import JSON** to quickly load a previously saved invoice setup.
+   - Use **New Doc** to clear the active document while keeping your business profile and logo.
+   - Use **Export Data** to save your current setup as JSON.
+   - Use **Import Data** to quickly load a previously saved invoice setup.
 
 ## 📄 License
 
