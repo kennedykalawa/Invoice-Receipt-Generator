@@ -57,9 +57,12 @@ class InvoiceApp {
       });
     });
 
-    // Logo upload
+    // Logo upload & clear
     const logoInput = document.getElementById('logo-input');
     if (logoInput) logoInput.addEventListener('change', (e) => this.handleLogo(e));
+
+    const clearLogoBtn = document.getElementById('btn-clear-logo');
+    if (clearLogoBtn) clearLogoBtn.addEventListener('click', () => this.clearLogo());
 
     // Form inputs (automatic preview and persistence)
     const formInputs = [
@@ -233,6 +236,28 @@ class InvoiceApp {
     this.saveStorage(this.STORAGE_KEYS.document, JSON.stringify(this.getDocumentSnapshot()));
   }
 
+  updateLogoPreviewUI() {
+    const prev = document.getElementById('logo-preview');
+    const clearBtn = document.getElementById('btn-clear-logo');
+    const hasLogo = this.isValidLogoDataUrl(this.state.logoDataUrl);
+    if (prev) {
+      prev.src = hasLogo ? this.state.logoDataUrl : '';
+      prev.classList.toggle('show', hasLogo);
+    }
+    if (clearBtn) {
+      clearBtn.classList.toggle('show', hasLogo);
+    }
+  }
+
+  clearLogo() {
+    this.state.logoDataUrl = '';
+    const logoInput = document.getElementById('logo-input');
+    if (logoInput) logoInput.value = '';
+    this.updateLogoPreviewUI();
+    this.renderPreview();
+    this.persistData();
+  }
+
   loadPersistedData() {
     try {
       // One-time migration from legacy single-key storage
@@ -298,14 +323,7 @@ class InvoiceApp {
         this.state.docType = doc.docType === 'Receipt' ? 'Receipt' : 'Invoice';
       }
 
-      if (this.state.logoDataUrl) {
-        const prev = document.getElementById('logo-preview');
-        if (prev) {
-          prev.src = this.state.logoDataUrl;
-          prev.classList.add('show');
-        }
-      }
-
+      this.updateLogoPreviewUI();
       this.updateDocTypeButtons();
     } catch (e) {
       console.error('Failed to load persisted data', e);
@@ -313,8 +331,8 @@ class InvoiceApp {
   }
 
   resetForm() {
-    if (confirm('Are you sure you want to clear all data?')) {
-      localStorage.removeItem('invoice-data-v2');
+    if (confirm('Start a new document? Your business profile and logo will be kept.')) {
+      localStorage.removeItem(this.STORAGE_KEYS.document);
       location.reload();
     }
   }
@@ -405,11 +423,7 @@ class InvoiceApp {
         return;
       }
       this.state.logoDataUrl = result;
-      const prev = document.getElementById('logo-preview');
-      if (prev) {
-        prev.src = this.state.logoDataUrl;
-        prev.classList.add('show');
-      }
+      this.updateLogoPreviewUI();
       this.renderPreview();
       this.persistData();
     };
