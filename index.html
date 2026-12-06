@@ -22,8 +22,8 @@
       <label>Your Role (optional)</label>
       <input id="modal-role" type="text" placeholder="e.g. Accountant, Admin, Sales">
     </div>
-    <button class="modal-submit" onclick="submitLogin()">Enter Generator →</button>
-    <span class="modal-skip" onclick="skipLogin()">Skip for now</span>
+    <button class="modal-submit" id="modal-submit" type="button" onclick="submitLogin()">Enter Generator →</button>
+    <button class="modal-skip" id="modal-skip" type="button" onclick="skipLogin()">Skip for now</button>
   </div>
 </div>
 
@@ -85,7 +85,7 @@
         </div>
         <div class="field">
           <label>Logo (optional)</label>
-          <input type="file" accept="image/*">
+          <input id="logo-input" type="file" accept="image/*">
           <img id="logo-preview" class="logo-preview" alt="logo">
         </div>
       </div>
@@ -169,18 +169,18 @@
       </div>
 
       <div class="actions">
-        <button class="btn-generate">⚡ Generate</button>
-        <button class="btn-print">🖨️ Print / PDF</button>
-        <button class="btn-reset" onclick="window.app.resetForm()" title="Clear all data" style="background:var(--danger);color:white;border:none;border-radius:12px;padding:13px 20px;font-weight:600;cursor:pointer;">🔄 Reset</button>
+        <button class="btn-generate" type="button">⚡ Generate</button>
+        <button class="btn-print" type="button">🖨️ Print / PDF</button>
+        <button class="btn-reset" id="btn-reset" type="button" onclick="window.app.resetForm()" title="Clear all data" style="background:var(--danger);color:white;border:none;border-radius:12px;padding:13px 20px;font-weight:600;cursor:pointer;">🔄 Reset</button>
       </div>
 
       <div class="actions" style="margin-top:12px; gap:8px;">
-        <button onclick="window.app.exportData()" style="flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--border-color);background:var(--card-bg);color:var(--text-muted);font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">
+        <button id="btn-export" type="button" onclick="window.app.exportData()" style="flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--border-color);background:var(--card-bg);color:var(--text-muted);font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">
           📤 Export Data
         </button>
         <label style="flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--border-color);background:var(--card-bg);color:var(--text-muted);font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">
           📥 Import Data
-          <input type="file" accept=".json" style="display:none" onchange="window.app.importData(this.files[0])">
+          <input id="import-input" type="file" accept=".json" style="display:none" onchange="window.app.importData(this.files[0])">
         </label>
       </div>
     </div>
