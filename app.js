@@ -332,7 +332,7 @@ class InvoiceApp {
         </div>
         <div class="field">
           <label>${i === 0 ? 'Unit Price' : ''}</label>
-          <input type="number" data-field="price" data-idx="${i}" placeholder="0.00" value="${item.price}">
+          <input type="number" data-field="price" data-idx="${i}" min="0" step="any" placeholder="0.00" value="${item.price}">
         </div>
         <button class="btn-remove" data-idx="${i}" title="Remove">✕</button>
       `;
