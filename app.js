@@ -110,6 +110,21 @@ class InvoiceApp {
       window.print();
     });
 
+    // Reset / Export / Import
+    const resetBtn = document.getElementById('btn-reset');
+    if (resetBtn) resetBtn.addEventListener('click', () => this.resetForm());
+
+    const exportBtn = document.getElementById('btn-export');
+    if (exportBtn) exportBtn.addEventListener('click', () => this.exportData());
+
+    const importInput = document.getElementById('import-input');
+    if (importInput) {
+      importInput.addEventListener('change', (e) => {
+        this.importData(e.target.files[0]);
+        e.target.value = '';
+      });
+    }
+
     // Login modal
     const modalSubmitBtn = document.getElementById('modal-submit');
     if (modalSubmitBtn) modalSubmitBtn.addEventListener('click', () => this.submitLogin());
