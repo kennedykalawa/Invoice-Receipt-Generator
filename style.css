@@ -634,6 +634,10 @@ body {
 
 .doc-from-to { display: flex; gap: 40px; flex-wrap: wrap; }
 
+@media (max-width: 480px) {
+  .doc-from-to { gap: 18px; }
+}
+
 .doc-party { font-size: 13px; }
 .doc-party .party-label {
   color: var(--text-muted);
@@ -990,6 +994,13 @@ body {
 
 .modal-skip:hover { color: var(--primary); }
 
+@media (max-width: 480px) {
+  .modal-box {
+    padding: 28px 20px;
+    border-radius: 20px;
+  }
+}
+
 /* ── PRINT ── */
 @media print {
   :root,
@@ -1019,6 +1030,7 @@ body {
   .theme-toggle,
   .track-pill { display: none !important; }
   .cols { display: block; }
+  .doc-items-wrap { overflow: visible; }
   .preview-card {
     background: #ffffff;
     box-shadow: none;
