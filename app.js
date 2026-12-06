@@ -616,9 +616,14 @@ class InvoiceApp {
   trackDocument() {
     if (!this.state.trackingActive || !this.SHEET_URL || this.SHEET_URL.includes('YOUR_APPS_SCRIPT_URL_HERE')) return;
 
-    const shipping = parseFloat(document.getElementById('shipping').value) || 0;
-    const discount = parseFloat(document.getElementById('discount').value) || 0;
-    const subtotal = this.state.items.reduce((s, it) => s + (parseFloat(it.qty) || 0) * (parseFloat(it.price) || 0), 0);
+    const shipping = Math.max(0, parseFloat(document.getElementById('shipping').value) || 0);
+    const discount = Math.max(0, parseFloat(document.getElementById('discount').value) || 0);
+    const subtotal = this.state.items.reduce((s, it) => {
+      const qty = Math.max(0, parseFloat(it.qty) || 0);
+      const price = Math.max(0, parseFloat(it.price) || 0);
+      return s + qty * price;
+    }, 0);
+    const itemCount = this.state.items.reduce((s, it) => s + Math.max(0, parseFloat(it.qty) || 0), 0);
 
     this.sendToSheet({
       type: 'document',
@@ -629,7 +634,7 @@ class InvoiceApp {
       docNumber: document.getElementById('doc-number').value || 'N/A',
       business: document.getElementById('biz-name').value || 'Unnamed',
       client:   document.getElementById('to-name').value   || 'Unknown',
-      itemCount: this.state.items.length,
+      itemCount,
       total: Math.max(0, subtotal + shipping - discount).toFixed(2),
       currency: document.getElementById('currency').value || 'KSh',
       timestamp: new Date().toISOString(),
