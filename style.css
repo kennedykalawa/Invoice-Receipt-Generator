@@ -737,6 +737,41 @@ body {
 
 .logo-preview.show { display: block; }
 
+.logo-preview-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.logo-preview-wrap .logo-preview {
+  margin-top: 0;
+}
+
+.btn-clear-logo {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  color: var(--danger);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-clear-logo.show {
+  display: inline-flex;
+}
+
+.btn-clear-logo:hover {
+  background: var(--danger-light);
+  border-color: var(--danger);
+}
+
 /* ── SETUP BANNER ── */
 .setup-banner {
   background: linear-gradient(135deg, #fff3cd, #ffe8a0);
