@@ -40,10 +40,11 @@ body {
 }
 
 .app-header h1 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
   font-size: clamp(28px, 5vw, 44px);
   color: #0d7b6e;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.8px;
 }
 
 .app-header p {
@@ -142,8 +143,9 @@ body {
   border: 1.5px solid #d1dce8;
   border-radius: 50px;
   padding: 6px 12px;
+  font-family: 'DM Mono', monospace;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: #4a5568;
   display: flex;
   align-items: center;
@@ -210,7 +212,8 @@ body {
 }
 
 .form-card h2 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
   font-size: 20px;
   color: #0d7b6e;
   margin-bottom: 20px;
@@ -488,6 +491,8 @@ body {
 }
 
 .setup-code {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
   background: rgba(0, 0, 0, .08);
   padding: 1px 5px;
   border-radius: 4px;
@@ -554,10 +559,11 @@ body {
 .doc-logo-img { max-width: 130px; max-height: 80px; object-fit: contain; }
 
 .doc-company-name {
-  font-family: 'Playfair Display', serif;
-  font-size: 26px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 24px;
   color: #0d7b6e;
   font-weight: 700;
+  letter-spacing: -0.4px;
 }
 
 .doc-tagline {
@@ -619,9 +625,10 @@ body {
   display: inline-block;
   background: #0d7b6e;
   color: #fff;
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 18px;
   font-weight: 700;
+  letter-spacing: -0.2px;
   padding: 6px 18px;
   border-radius: 8px;
   margin-bottom: 18px;
@@ -648,8 +655,9 @@ body {
   border: 1px solid #86efac;
   border-radius: 999px;
   padding: 4px 12px;
-  font-size: 12px;
-  font-weight: 700;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
   letter-spacing: .6px;
 }
 
@@ -661,7 +669,12 @@ body {
 
 [data-theme="dark"] .doc-doc-type { color: #151c2c; }
 
-.doc-order-id { font-size: 13px; color: #4a5568; margin-bottom: 14px; }
+.doc-order-id {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: #4a5568;
+  margin-bottom: 14px;
+}
 .doc-order-id strong { color: #1a1f2e; }
 
 .doc-items-wrap {
@@ -684,7 +697,11 @@ body {
 }
 .doc-items th:last-child { text-align: right; }
 .doc-items td { padding: 10px 10px; vertical-align: top; }
-.doc-items td:last-child { text-align: right; font-weight: 600; }
+.doc-items td:nth-child(n+2) {
+  font-family: 'DM Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+.doc-items td:last-child { text-align: right; font-weight: 500; }
 .doc-items tbody tr { border-bottom: 1px solid #d1dce8; }
 .doc-items tbody tr:last-child { border-bottom: none; }
 
@@ -706,7 +723,12 @@ body {
   .doc-totals { width: 100%; }
 }
 .doc-totals td { padding: 5px 10px; font-size: 13px; }
-.doc-totals td:last-child { text-align: right; font-weight: 600; }
+.doc-totals td:last-child {
+  text-align: right;
+  font-family: 'DM Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
 
 .doc-totals .total-row td {
   border-top: 2px solid #0d7b6e;
@@ -909,7 +931,8 @@ body {
 }
 
 .modal-box h2 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
   font-size: 24px;
   color: #0d7b6e;
   margin-bottom: 6px;
