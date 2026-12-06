@@ -186,7 +186,7 @@ class InvoiceApp {
       document.getElementById('doc-notes').value = data.docNotes || '';
       this.state.items = data.items || [{ name: '', qty: 1, price: '' }];
       this.state.docType = data.docType || 'Invoice';
-      this.state.logoDataUrl = data.logoDataUrl || '';
+      this.state.logoDataUrl = this.isValidLogoDataUrl(data.logoDataUrl) ? data.logoDataUrl : '';
 
       if (this.state.logoDataUrl) {
         const prev = document.getElementById('logo-preview');
@@ -345,7 +345,7 @@ class InvoiceApp {
     const total     = Math.max(0, subtotal + shipping - discount);
     const itemCount = this.state.items.reduce((s, it) => s + (parseFloat(it.qty) || 0), 0);
 
-    const logoHtml = this.state.logoDataUrl
+    const logoHtml = this.isValidLogoDataUrl(this.state.logoDataUrl)
       ? `<img class="doc-logo-img" src="${this.state.logoDataUrl}" alt="logo">`
       : `<div style="width:72px;height:72px;background:var(--primary);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;margin-bottom:4px;">
           <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
