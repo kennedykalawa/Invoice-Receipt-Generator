@@ -569,6 +569,7 @@ class InvoiceApp {
     const docNum   = document.getElementById('doc-number').value || `${this.state.docType.toUpperCase()}-0001`;
     const notes    = document.getElementById('doc-notes').value;
     const { shipping, discount, taxRate, taxAmount, subtotal, total, itemCount } = this.calculateTotals();
+    const isReceipt = this.state.docType === 'Receipt';
 
     const logoHtml = this.isValidLogoDataUrl(this.state.logoDataUrl)
       ? `<img class="doc-logo-img" src="${this.state.logoDataUrl}" alt="logo">`
@@ -605,6 +606,11 @@ class InvoiceApp {
     const taxRow = taxRate > 0
       ? `<tr><td style="color:var(--text-muted)">Tax / VAT (${taxRate}%)</td><td>${this.formatCurrency(taxAmount, currency)}</td></tr>`
       : '';
+    const totalLabel = isReceipt ? 'Amount Paid' : 'Amount Due';
+    const paidBadge = isReceipt
+      ? `<span class="doc-status-paid"><i data-lucide="check-circle-2" class="icon-sm"></i> PAID</span>`
+      : '';
+    const footerMsg = isReceipt ? 'Thank you for your payment!' : 'Thank you for your order!';
 
     document.getElementById('doc-output').innerHTML = `
       <div class="doc-logo-area">
@@ -617,7 +623,10 @@ class InvoiceApp {
 
       <div class="doc-meta">
         <div>
-          <div class="doc-doc-type">${this.state.docType}</div>
+          <div class="doc-doc-type-row">
+            <div class="doc-doc-type">${this.state.docType}</div>
+            ${paidBadge}
+          </div>
           <div class="doc-meta-date">${dateStr}</div>
           <div class="doc-order-id" style="margin-top:6px"><strong>#${this.escapeHTML(docNum)}</strong></div>
         </div>
@@ -651,13 +660,13 @@ class InvoiceApp {
         ${shippingRow}
         ${discountRow}
         ${taxRow}
-        <tr class="total-row"><td>Total</td><td>${this.formatCurrency(total, currency)}</td></tr>
+        <tr class="total-row"><td>${totalLabel}</td><td>${this.formatCurrency(total, currency)}</td></tr>
       </table>
 
       ${notes ? `<div class="doc-notes"><strong>Notes</strong>${this.escapeHTML(notes)}</div>` : ''}
 
       <div class="doc-footer">
-        <strong>Thank you for your order!</strong>
+        <strong>${footerMsg}</strong>
       </div>
 
       ${payment ? `<div class="doc-payment-footer"><i data-lucide="credit-card" class="icon"></i> ${this.escapeHTML(payment)}</div>` : ''}
@@ -793,14 +802,7 @@ class InvoiceApp {
   trackDocument() {
     if (!this.state.trackingActive || !this.SHEET_URL || this.SHEET_URL.includes('YOUR_APPS_SCRIPT_URL_HERE')) return;
 
-    const shipping = Math.max(0, parseFloat(document.getElementById('shipping').value) || 0);
-    const discount = Math.max(0, parseFloat(document.getElementById('discount').value) || 0);
-    const subtotal = this.state.items.reduce((s, it) => {
-      const qty = Math.max(0, parseFloat(it.qty) || 0);
-      const price = Math.max(0, parseFloat(it.price) || 0);
-      return s + qty * price;
-    }, 0);
-    const itemCount = this.state.items.reduce((s, it) => s + Math.max(0, parseFloat(it.qty) || 0), 0);
+    const { taxRate, taxAmount, total, itemCount } = this.calculateTotals();
 
     this.sendToSheet({
       type: 'document',
@@ -812,7 +814,9 @@ class InvoiceApp {
       business: document.getElementById('biz-name').value || 'Unnamed',
       client:   document.getElementById('to-name').value   || 'Unknown',
       itemCount,
-      total: Math.max(0, subtotal + shipping - discount).toFixed(2),
+      taxRate,
+      taxAmount: taxAmount.toFixed(2),
+      total: total.toFixed(2),
       currency: document.getElementById('currency').value || 'KSh',
       timestamp: new Date().toISOString(),
     });
