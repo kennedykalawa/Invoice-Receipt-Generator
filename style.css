@@ -333,7 +333,8 @@ body {
 }
 
 @media (max-width: 480px) {
-  .item-row { grid-template-columns: 1fr 1fr; }
+  .item-row { grid-template-columns: 1fr 1fr 34px; }
+  .item-row .field:first-child { grid-column: 1 / -1; }
 }
 
 .item-row .field { margin-bottom: 0; }
