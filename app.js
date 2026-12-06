@@ -28,6 +28,7 @@ class InvoiceApp {
     this.renderItems();
     this.renderPreview();
     this.checkSetupBanner();
+    this.refreshIcons();
 
     // Set today's date if not loaded from persistence
     const dateInput = document.getElementById('doc-date');
@@ -501,6 +502,12 @@ class InvoiceApp {
   }
 
   // ── HELPERS ────────────────────────────────────────────────
+  refreshIcons() {
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  }
+
   getLocalDateString(date = new Date()) {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');
