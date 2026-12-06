@@ -132,7 +132,7 @@ class InvoiceApp {
     this.state.theme = theme;
     const html = document.documentElement;
     html.setAttribute('data-theme', theme);
-    localStorage.setItem('invoice-theme', theme);
+    this.saveStorage('invoice-theme', theme);
 
     const icon = document.getElementById('theme-icon');
     const label = document.getElementById('theme-label');
@@ -161,7 +161,7 @@ class InvoiceApp {
       docType: this.state.docType,
       logoDataUrl: this.state.logoDataUrl
     };
-    localStorage.setItem('invoice-data-v2', JSON.stringify(formData));
+    this.saveStorage('invoice-data-v2', JSON.stringify(formData));
   }
 
   loadPersistedData() {
