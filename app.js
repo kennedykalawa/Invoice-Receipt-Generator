@@ -359,12 +359,16 @@ class InvoiceApp {
 
     const docNum   = document.getElementById('doc-number').value || `${this.state.docType.toUpperCase()}-0001`;
     const notes    = document.getElementById('doc-notes').value;
-    const shipping = parseFloat(document.getElementById('shipping').value) || 0;
-    const discount = parseFloat(document.getElementById('discount').value) || 0;
+    const shipping = Math.max(0, parseFloat(document.getElementById('shipping').value) || 0);
+    const discount = Math.max(0, parseFloat(document.getElementById('discount').value) || 0);
 
-    const subtotal  = this.state.items.reduce((s, it) => s + (parseFloat(it.qty) || 0) * (parseFloat(it.price) || 0), 0);
+    const subtotal  = this.state.items.reduce((s, it) => {
+      const qty = Math.max(0, parseFloat(it.qty) || 0);
+      const price = Math.max(0, parseFloat(it.price) || 0);
+      return s + qty * price;
+    }, 0);
     const total     = Math.max(0, subtotal + shipping - discount);
-    const itemCount = this.state.items.reduce((s, it) => s + (parseFloat(it.qty) || 0), 0);
+    const itemCount = this.state.items.reduce((s, it) => s + Math.max(0, parseFloat(it.qty) || 0), 0);
 
     const logoHtml = this.isValidLogoDataUrl(this.state.logoDataUrl)
       ? `<img class="doc-logo-img" src="${this.state.logoDataUrl}" alt="logo">`
