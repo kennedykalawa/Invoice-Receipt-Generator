@@ -439,6 +439,19 @@ class InvoiceApp {
   }
 
   // ── HELPERS ────────────────────────────────────────────────
+  saveStorage(key, value) {
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch (err) {
+      console.warn('Storage write failed:', err);
+      if (err && (err.name === 'QuotaExceededError' || err.code === 22)) {
+        alert('Storage limit reached. Try using a smaller logo image.');
+      }
+      return false;
+    }
+  }
+
   isValidLogoDataUrl(url) {
     return typeof url === 'string' && /^data:image\/(png|jpe?g|gif|webp|svg\+xml);base64,/i.test(url);
   }
