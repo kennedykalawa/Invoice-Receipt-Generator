@@ -772,11 +772,15 @@ body {
   background: rgba(10,20,30,.6);
   backdrop-filter: blur(6px);
   z-index: 1000;
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   padding: 20px;
   animation: fadeIn .25s ease;
+}
+
+.modal-overlay.is-open {
+  display: flex;
 }
 
 @keyframes fadeIn {
