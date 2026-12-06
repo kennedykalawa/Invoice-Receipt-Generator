@@ -22,8 +22,8 @@
       <label>Your Role (optional)</label>
       <input id="modal-role" type="text" placeholder="e.g. Accountant, Admin, Sales">
     </div>
-    <button class="modal-submit" id="modal-submit" type="button" onclick="submitLogin()">Enter Generator →</button>
-    <button class="modal-skip" id="modal-skip" type="button" onclick="skipLogin()">Skip for now</button>
+    <button class="modal-submit" id="modal-submit" type="button">Enter Generator →</button>
+    <button class="modal-skip" id="modal-skip" type="button">Skip for now</button>
   </div>
 </div>
 
@@ -171,16 +171,16 @@
       <div class="actions">
         <button class="btn-generate" type="button">⚡ Generate</button>
         <button class="btn-print" type="button">🖨️ Print / PDF</button>
-        <button class="btn-reset" id="btn-reset" type="button" onclick="window.app.resetForm()" title="Clear all data">🔄 Reset</button>
+        <button class="btn-reset" id="btn-reset" type="button" title="Clear all data">🔄 Reset</button>
       </div>
 
       <div class="actions actions-secondary">
-        <button class="btn-secondary" id="btn-export" type="button" onclick="window.app.exportData()">
+        <button class="btn-secondary" id="btn-export" type="button">
           📤 Export Data
         </button>
         <label class="btn-secondary">
           📥 Import Data
-          <input id="import-input" class="file-input-hidden" type="file" accept=".json" onchange="window.app.importData(this.files[0])">
+          <input id="import-input" class="file-input-hidden" type="file" accept=".json">
         </label>
       </div>
     </div>
