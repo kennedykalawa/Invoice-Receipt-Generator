@@ -204,8 +204,9 @@ body {
   align-items: start;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .cols { grid-template-columns: 1fr; }
+  .form-card { position: static; }
 }
 
 /* ── FORM CARD ── */
