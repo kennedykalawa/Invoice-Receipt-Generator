@@ -6,7 +6,7 @@
 class InvoiceApp {
   constructor() {
     // 👇 Paste your Google Apps Script Web App URL here
-    this.SHEET_URL = 'https://script.google.com/macros/s/AKfycbxldZ5g1IwAN8Pac_xXckZ44Nc1NXSTIDrnFLNddnpJ8lyegdEEtq-6ZvDMFaw_zp_yVg/exec';
+    this.SHEET_URL = 'YOUR_APPS_SCRIPT_URL_HERE';
 
     this.state = {
       docType: 'Invoice',
