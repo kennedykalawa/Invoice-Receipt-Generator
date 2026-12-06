@@ -86,7 +86,12 @@
         <div class="field">
           <label>Logo (optional)</label>
           <input id="logo-input" type="file" accept="image/*">
-          <img id="logo-preview" class="logo-preview" alt="logo">
+          <div class="logo-preview-wrap">
+            <img id="logo-preview" class="logo-preview" alt="logo">
+            <button id="btn-clear-logo" class="btn-clear-logo" type="button" aria-label="Remove logo" title="Remove logo">
+              <i data-lucide="trash-2" class="icon-sm"></i> Remove
+            </button>
+          </div>
         </div>
       </div>
       <div class="form-row">
