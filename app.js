@@ -65,7 +65,7 @@ class InvoiceApp {
     const formInputs = [
       'biz-name', 'biz-tagline', 'biz-phone', 'biz-email', 'biz-payment',
       'from-name', 'to-name', 'to-detail', 'doc-date', 'doc-number',
-      'currency', 'shipping', 'discount', 'doc-notes'
+      'currency', 'shipping', 'discount', 'tax-rate', 'doc-notes'
     ];
 
     formInputs.forEach(id => {
@@ -77,6 +77,11 @@ class InvoiceApp {
         });
       }
     });
+
+    const autoIncInput = document.getElementById('auto-increment');
+    if (autoIncInput) {
+      autoIncInput.addEventListener('change', () => this.persistData());
+    }
 
     // Item container interactions
     const itemsContainer = document.getElementById('items-container');
@@ -224,51 +229,74 @@ class InvoiceApp {
   }
 
   persistData() {
-    const formData = {
-      bizName: document.getElementById('biz-name').value,
-      bizTagline: document.getElementById('biz-tagline').value,
-      bizPhone: document.getElementById('biz-phone').value,
-      bizEmail: document.getElementById('biz-email').value,
-      bizPayment: document.getElementById('biz-payment').value,
-      fromName: document.getElementById('from-name').value,
-      toName: document.getElementById('to-name').value,
-      toDetail: document.getElementById('to-detail').value,
-      docDate: document.getElementById('doc-date').value,
-      docNumber: document.getElementById('doc-number').value,
-      currency: document.getElementById('currency').value,
-      shipping: document.getElementById('shipping').value,
-      discount: document.getElementById('discount').value,
-      docNotes: document.getElementById('doc-notes').value,
-      items: this.state.items,
-      docType: this.state.docType,
-      logoDataUrl: this.state.logoDataUrl
-    };
-    this.saveStorage('invoice-data-v2', JSON.stringify(formData));
+    this.saveStorage(this.STORAGE_KEYS.profile, JSON.stringify(this.getProfileSnapshot()));
+    this.saveStorage(this.STORAGE_KEYS.document, JSON.stringify(this.getDocumentSnapshot()));
   }
 
   loadPersistedData() {
-    const saved = localStorage.getItem('invoice-data-v2');
-    if (!saved) return;
-
     try {
-      const data = JSON.parse(saved);
-      document.getElementById('biz-name').value = data.bizName || '';
-      document.getElementById('biz-tagline').value = data.bizTagline || '';
-      document.getElementById('biz-phone').value = data.bizPhone || '';
-      document.getElementById('biz-email').value = data.bizEmail || '';
-      document.getElementById('biz-payment').value = data.bizPayment || '';
-      document.getElementById('from-name').value = data.fromName || '';
-      document.getElementById('to-name').value = data.toName || '';
-      document.getElementById('to-detail').value = data.toDetail || '';
-      document.getElementById('doc-date').value = data.docDate || '';
-      document.getElementById('doc-number').value = data.docNumber || '';
-      document.getElementById('currency').value = data.currency || 'KSh';
-      document.getElementById('shipping').value = data.shipping || 0;
-      document.getElementById('discount').value = data.discount || 0;
-      document.getElementById('doc-notes').value = data.docNotes || '';
-      this.state.items = data.items || [{ name: '', qty: 1, price: '' }];
-      this.state.docType = data.docType || 'Invoice';
-      this.state.logoDataUrl = this.isValidLogoDataUrl(data.logoDataUrl) ? data.logoDataUrl : '';
+      // One-time migration from legacy single-key storage
+      const legacyRaw = localStorage.getItem(this.STORAGE_KEYS.legacy);
+      if (legacyRaw && !localStorage.getItem(this.STORAGE_KEYS.profile) && !localStorage.getItem(this.STORAGE_KEYS.document)) {
+        const legacy = JSON.parse(legacyRaw);
+        const profile = {
+          bizName: legacy.bizName || '',
+          bizTagline: legacy.bizTagline || '',
+          bizPhone: legacy.bizPhone || '',
+          bizEmail: legacy.bizEmail || '',
+          bizPayment: legacy.bizPayment || '',
+          currency: legacy.currency || 'KSh',
+          logoDataUrl: this.isValidLogoDataUrl(legacy.logoDataUrl) ? legacy.logoDataUrl : ''
+        };
+        const doc = {
+          fromName: legacy.fromName || '',
+          toName: legacy.toName || '',
+          toDetail: legacy.toDetail || '',
+          docDate: legacy.docDate || '',
+          docNumber: legacy.docNumber || '',
+          shipping: legacy.shipping || 0,
+          discount: legacy.discount || 0,
+          taxRate: legacy.taxRate || '',
+          autoIncrement: Boolean(legacy.autoIncrement),
+          docNotes: legacy.docNotes || '',
+          items: Array.isArray(legacy.items) && legacy.items.length ? legacy.items : [{ name: '', qty: 1, price: '' }],
+          docType: legacy.docType || 'Invoice'
+        };
+        this.saveStorage(this.STORAGE_KEYS.profile, JSON.stringify(profile));
+        this.saveStorage(this.STORAGE_KEYS.document, JSON.stringify(doc));
+        localStorage.removeItem(this.STORAGE_KEYS.legacy);
+      }
+
+      const profileRaw = localStorage.getItem(this.STORAGE_KEYS.profile);
+      if (profileRaw) {
+        const profile = JSON.parse(profileRaw);
+        document.getElementById('biz-name').value = profile.bizName || '';
+        document.getElementById('biz-tagline').value = profile.bizTagline || '';
+        document.getElementById('biz-phone').value = profile.bizPhone || '';
+        document.getElementById('biz-email').value = profile.bizEmail || '';
+        document.getElementById('biz-payment').value = profile.bizPayment || '';
+        document.getElementById('currency').value = profile.currency || 'KSh';
+        this.state.logoDataUrl = this.isValidLogoDataUrl(profile.logoDataUrl) ? profile.logoDataUrl : '';
+      }
+
+      const docRaw = localStorage.getItem(this.STORAGE_KEYS.document);
+      if (docRaw) {
+        const doc = JSON.parse(docRaw);
+        document.getElementById('from-name').value = doc.fromName || '';
+        document.getElementById('to-name').value = doc.toName || '';
+        document.getElementById('to-detail').value = doc.toDetail || '';
+        document.getElementById('doc-date').value = doc.docDate || '';
+        document.getElementById('doc-number').value = doc.docNumber || '';
+        document.getElementById('shipping').value = doc.shipping ?? 0;
+        document.getElementById('discount').value = doc.discount ?? 0;
+        const taxEl = document.getElementById('tax-rate');
+        if (taxEl) taxEl.value = doc.taxRate ?? '';
+        const autoIncEl = document.getElementById('auto-increment');
+        if (autoIncEl) autoIncEl.checked = Boolean(doc.autoIncrement);
+        document.getElementById('doc-notes').value = doc.docNotes || '';
+        this.state.items = Array.isArray(doc.items) && doc.items.length ? doc.items : [{ name: '', qty: 1, price: '' }];
+        this.state.docType = doc.docType === 'Receipt' ? 'Receipt' : 'Invoice';
+      }
 
       if (this.state.logoDataUrl) {
         const prev = document.getElementById('logo-preview');
