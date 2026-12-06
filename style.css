@@ -147,7 +147,23 @@ body {
   transform: translateX(16px);
 }
 
+@media (max-width: 640px) {
+  .app-header {
+    padding-top: 48px;
+    margin-bottom: 24px;
+  }
+  .theme-toggle { top: 0; }
+  .track-pill {
+    top: 0;
+    max-width: calc(100% - 110px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 480px) {
+  .app-wrap { padding: 16px 12px 40px; }
   .theme-toggle span.toggle-label { display: none; }
   .theme-toggle { padding: 7px 10px; }
 }
@@ -193,7 +209,7 @@ body {
 }
 
 @media (max-width: 600px) {
-  .track-pill { display: none; }
+  .track-pill { font-size: 11px; padding: 6px 10px; }
 }
 
 /* ── TWO-COL LAYOUT ── */
