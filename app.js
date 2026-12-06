@@ -158,8 +158,9 @@ class InvoiceApp {
 
     const icon = document.getElementById('theme-icon');
     const label = document.getElementById('theme-label');
-    if (icon) icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+    if (icon) icon.setAttribute('data-lucide', theme === 'dark' ? 'sun' : 'moon');
     if (label) label.textContent = theme === 'dark' ? 'Light' : 'Dark';
+    this.refreshIcons();
   }
 
   // ── DATA PERSISTENCE ───────────────────────────────────────
