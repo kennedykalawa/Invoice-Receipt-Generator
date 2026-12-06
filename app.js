@@ -338,9 +338,11 @@ class InvoiceApp {
   }
 
   exportData() {
-    const data = localStorage.getItem('invoice-data-v2');
-    if (!data) return alert('No data to export!');
-    const blob = new Blob([data], { type: 'application/json' });
+    const combined = {
+      ...this.getProfileSnapshot(),
+      ...this.getDocumentSnapshot()
+    };
+    const blob = new Blob([JSON.stringify(combined, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -371,7 +373,32 @@ class InvoiceApp {
           alert('Invalid invoice data structure!');
           return;
         }
-        if (this.saveStorage('invoice-data-v2', JSON.stringify(data))) {
+        const profile = {
+          bizName: data.bizName || '',
+          bizTagline: data.bizTagline || '',
+          bizPhone: data.bizPhone || '',
+          bizEmail: data.bizEmail || '',
+          bizPayment: data.bizPayment || '',
+          currency: data.currency || 'KSh',
+          logoDataUrl: this.isValidLogoDataUrl(data.logoDataUrl) ? data.logoDataUrl : ''
+        };
+        const doc = {
+          fromName: data.fromName || '',
+          toName: data.toName || '',
+          toDetail: data.toDetail || '',
+          docDate: data.docDate || '',
+          docNumber: data.docNumber || '',
+          shipping: data.shipping ?? 0,
+          discount: data.discount ?? 0,
+          taxRate: data.taxRate ?? '',
+          autoIncrement: Boolean(data.autoIncrement),
+          docNotes: data.docNotes || '',
+          items: data.items,
+          docType: data.docType || 'Invoice'
+        };
+        const savedProfile = this.saveStorage(this.STORAGE_KEYS.profile, JSON.stringify(profile));
+        const savedDoc = this.saveStorage(this.STORAGE_KEYS.document, JSON.stringify(doc));
+        if (savedProfile && savedDoc) {
           location.reload();
         }
       } catch (err) {
