@@ -695,7 +695,14 @@ body {
 .doc-order-id { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
 .doc-order-id strong { color: var(--text-main); }
 
-.doc-items { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+.doc-items-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 16px;
+}
+
+.doc-items { width: 100%; border-collapse: collapse; margin-bottom: 0; }
 .doc-items thead tr { border-bottom: 2px solid var(--primary); }
 .doc-items th {
   text-align: left;
@@ -715,7 +722,20 @@ body {
 .item-desc { font-weight: 600; display: block; }
 .item-sku { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
-.doc-totals { width: 100%; }
+.doc-totals {
+  width: 240px;
+  max-width: 100%;
+  margin-left: auto;
+}
+
+@media (max-width: 480px) {
+  .doc-items th,
+  .doc-items td {
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+  .doc-totals { width: 100%; }
+}
 .doc-totals td { padding: 5px 10px; font-size: 13px; }
 .doc-totals td:last-child { text-align: right; font-weight: 600; }
 

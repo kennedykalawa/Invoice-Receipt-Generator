@@ -643,19 +643,21 @@ class InvoiceApp {
         </div>
       </div>
 
-      <table class="doc-items">
-        <thead>
-          <tr>
-            <th>Description</th>
-            <th style="text-align:center">Qty</th>
-            <th style="text-align:right">Unit Price</th>
-            <th style="text-align:right">Total</th>
-          </tr>
-        </thead>
-        <tbody>${itemsRows}</tbody>
-      </table>
+      <div class="doc-items-wrap">
+        <table class="doc-items">
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th style="text-align:center">Qty</th>
+              <th style="text-align:right">Unit Price</th>
+              <th style="text-align:right">Total</th>
+            </tr>
+          </thead>
+          <tbody>${itemsRows}</tbody>
+        </table>
+      </div>
 
-      <table class="doc-totals" style="margin-left:auto;width:240px">
+      <table class="doc-totals">
         <tr><td style="color:var(--text-muted)">${itemCount} Item${itemCount !== 1 ? 's' : ''}</td><td>${this.formatCurrency(subtotal, currency)}</td></tr>
         ${shippingRow}
         ${discountRow}
