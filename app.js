@@ -255,12 +255,18 @@ class InvoiceApp {
   }
 
   importData(file) {
+    if (!file) return;
     const reader = new FileReader();
     reader.onload = (e) => {
       try {
         const data = JSON.parse(e.target.result);
-        localStorage.setItem('invoice-data-v2', JSON.stringify(data));
-        location.reload();
+        if (!this.validateImportedData(data)) {
+          alert('Invalid invoice data structure!');
+          return;
+        }
+        if (this.saveStorage('invoice-data-v2', JSON.stringify(data))) {
+          location.reload();
+        }
       } catch (err) {
         alert('Invalid data file!');
       }
