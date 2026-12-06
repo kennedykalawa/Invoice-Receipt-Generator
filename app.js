@@ -511,6 +511,25 @@ class InvoiceApp {
   }
 
   // ── RENDER PREVIEW ─────────────────────────────────────────
+  calculateTotals() {
+    const shipping = Math.max(0, parseFloat(document.getElementById('shipping').value) || 0);
+    const discount = Math.max(0, parseFloat(document.getElementById('discount').value) || 0);
+    const taxEl = document.getElementById('tax-rate');
+    const taxRate = taxEl ? Math.min(100, Math.max(0, parseFloat(taxEl.value) || 0)) : 0;
+
+    const subtotal = this.state.items.reduce((s, it) => {
+      const qty = Math.max(0, parseFloat(it.qty) || 0);
+      const price = Math.max(0, parseFloat(it.price) || 0);
+      return s + qty * price;
+    }, 0);
+    const itemCount = this.state.items.reduce((s, it) => s + Math.max(0, parseFloat(it.qty) || 0), 0);
+    const taxableBase = Math.max(0, subtotal - discount);
+    const taxAmount = taxRate > 0 ? taxableBase * (taxRate / 100) : 0;
+    const total = Math.max(0, subtotal + shipping - discount + taxAmount);
+
+    return { shipping, discount, taxRate, taxAmount, subtotal, total, itemCount };
+  }
+
   renderPreview() {
     const bizName  = document.getElementById('biz-name').value || 'Your Business';
     const tagline  = document.getElementById('biz-tagline').value;
@@ -529,16 +548,7 @@ class InvoiceApp {
 
     const docNum   = document.getElementById('doc-number').value || `${this.state.docType.toUpperCase()}-0001`;
     const notes    = document.getElementById('doc-notes').value;
-    const shipping = Math.max(0, parseFloat(document.getElementById('shipping').value) || 0);
-    const discount = Math.max(0, parseFloat(document.getElementById('discount').value) || 0);
-
-    const subtotal  = this.state.items.reduce((s, it) => {
-      const qty = Math.max(0, parseFloat(it.qty) || 0);
-      const price = Math.max(0, parseFloat(it.price) || 0);
-      return s + qty * price;
-    }, 0);
-    const total     = Math.max(0, subtotal + shipping - discount);
-    const itemCount = this.state.items.reduce((s, it) => s + Math.max(0, parseFloat(it.qty) || 0), 0);
+    const { shipping, discount, taxRate, taxAmount, subtotal, total, itemCount } = this.calculateTotals();
 
     const logoHtml = this.isValidLogoDataUrl(this.state.logoDataUrl)
       ? `<img class="doc-logo-img" src="${this.state.logoDataUrl}" alt="logo">`
@@ -571,6 +581,9 @@ class InvoiceApp {
       : `<tr><td style="color:var(--text-muted)">Shipping</td><td>FREE</td></tr>`;
     const discountRow = discount > 0
       ? `<tr><td style="color:var(--text-muted)">Discount</td><td>-${this.formatCurrency(discount, currency)}</td></tr>`
+      : '';
+    const taxRow = taxRate > 0
+      ? `<tr><td style="color:var(--text-muted)">Tax / VAT (${taxRate}%)</td><td>${this.formatCurrency(taxAmount, currency)}</td></tr>`
       : '';
 
     document.getElementById('doc-output').innerHTML = `
@@ -617,6 +630,7 @@ class InvoiceApp {
         <tr><td style="color:var(--text-muted)">${itemCount} Item${itemCount !== 1 ? 's' : ''}</td><td>${this.formatCurrency(subtotal, currency)}</td></tr>
         ${shippingRow}
         ${discountRow}
+        ${taxRow}
         <tr class="total-row"><td>Total</td><td>${this.formatCurrency(total, currency)}</td></tr>
       </table>
 
