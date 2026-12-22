@@ -745,6 +745,10 @@ class InvoiceApp {
     }
   }
 
+  isTrackingOptedOut(user) {
+    return Boolean(user && user.role === 'Skipped');
+  }
+
   checkLogin() {
     const modal = document.getElementById('login-modal');
     if (!sessionStorage.getItem('invoice-user')) {
