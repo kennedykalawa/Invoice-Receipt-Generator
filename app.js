@@ -27,6 +27,15 @@ class InvoiceApp {
     this.init();
   }
 
+  getStoredUser() {
+    try {
+      const raw = sessionStorage.getItem('invoice-user');
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
   init() {
     this.applyTheme(this.state.theme);
     this.initEventListeners();
