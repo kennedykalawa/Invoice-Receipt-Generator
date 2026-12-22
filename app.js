@@ -383,6 +383,9 @@ class InvoiceApp {
     );
     if (!validItems) return false;
     if (data.logoDataUrl && !this.isValidLogoDataUrl(data.logoDataUrl)) return false;
+    if (!this.isFiniteNumberLike(data.shipping)) return false;
+    if (!this.isFiniteNumberLike(data.discount)) return false;
+    if (!this.isFiniteNumberLike(data.taxRate)) return false;
     if (data.docType && data.docType !== 'Invoice' && data.docType !== 'Receipt') return false;
     return true;
   }
