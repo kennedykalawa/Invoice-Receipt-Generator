@@ -420,7 +420,11 @@ class InvoiceApp {
           taxRate: data.taxRate ?? '',
           autoIncrement: Boolean(data.autoIncrement),
           docNotes: data.docNotes || '',
-          items: data.items,
+          items: data.items.map(it => ({
+            name: String(it.name || ''),
+            qty: it.qty === '' || it.qty === undefined ? 1 : Number(it.qty),
+            price: it.price === '' || it.price === undefined ? '' : Number(it.price)
+          })),
           docType: data.docType || 'Invoice'
         };
         const savedProfile = this.saveStorage(this.STORAGE_KEYS.profile, JSON.stringify(profile));
