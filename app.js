@@ -127,9 +127,9 @@ class InvoiceApp {
     // Print/Generate buttons
     const genBtn = document.querySelector('.btn-generate');
     if (genBtn) genBtn.addEventListener('click', () => {
+      this.maybeIncrementDocNumber();
       this.renderPreview();
       this.trackDocument();
-      this.maybeIncrementDocNumber();
     });
 
     const printBtn = document.querySelector('.btn-print');
