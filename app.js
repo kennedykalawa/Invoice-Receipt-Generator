@@ -751,7 +751,8 @@ class InvoiceApp {
 
   checkLogin() {
     const modal = document.getElementById('login-modal');
-    if (!sessionStorage.getItem('invoice-user')) {
+    const storedUser = this.getStoredUser();
+    if (!storedUser) {
       if (modal) {
         modal.classList.add('is-open');
         setTimeout(() => {
@@ -759,10 +760,10 @@ class InvoiceApp {
           if (nameInput) nameInput.focus();
         }, 150);
       }
-    } else {
-      if (modal) modal.classList.remove('is-open');
-      this.updateTrackingPill(true);
+      return;
     }
+    if (modal) modal.classList.remove('is-open');
+    this.updateTrackingPill(!this.isTrackingOptedOut(storedUser));
   }
 
   closeLoginModal() {
