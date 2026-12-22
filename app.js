@@ -19,7 +19,7 @@ class InvoiceApp {
       docType: 'Invoice',
       logoDataUrl: '',
       items: [{ name: '', qty: 1, price: '' }],
-      currentUser: JSON.parse(sessionStorage.getItem('invoice-user')) || { name: 'Anonymous', role: '' },
+      currentUser: this.getStoredUser() || { name: 'Anonymous', role: '' },
       theme: localStorage.getItem(this.STORAGE_KEYS.theme) || 'light',
       trackingActive: false
     };
