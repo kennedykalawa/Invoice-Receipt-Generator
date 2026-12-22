@@ -128,6 +128,8 @@ function logDocument(ss, data) {
     data.business || '',
     data.client || '',
     data.itemCount || 0,
+    parseFloat(data.taxRate) || 0,
+    parseFloat(data.taxAmount) || 0,
     parseFloat(data.total) || 0,
     data.currency || 'KSh',
   ]);
