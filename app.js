@@ -905,3 +905,4 @@ class InvoiceApp {
 document.addEventListener('DOMContentLoaded', () => {
   window.app = new InvoiceApp();
 });
+
