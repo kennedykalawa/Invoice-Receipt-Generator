@@ -526,11 +526,11 @@ class InvoiceApp {
         </div>
         <div class="field">
           <label>${i === 0 ? 'Qty' : ''}</label>
-          <input type="number" data-field="qty" data-idx="${i}" min="1" placeholder="1" value="${item.qty}">
+          <input type="number" data-field="qty" data-idx="${i}" min="1" placeholder="1" value="${this.escapeHTML(item.qty)}">
         </div>
         <div class="field">
           <label>${i === 0 ? 'Unit Price' : ''}</label>
-          <input type="number" data-field="price" data-idx="${i}" min="0" step="any" placeholder="0.00" value="${item.price}">
+          <input type="number" data-field="price" data-idx="${i}" min="0" step="any" placeholder="0.00" value="${this.escapeHTML(item.price)}">
         </div>
         <button class="btn-remove" type="button" data-idx="${i}" title="Remove item" aria-label="Remove item">
           <i data-lucide="x" class="icon-sm"></i>
