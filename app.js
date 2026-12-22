@@ -134,9 +134,10 @@ class InvoiceApp {
 
     const printBtn = document.querySelector('.btn-print');
     if (printBtn) printBtn.addEventListener('click', () => {
+      this.maybeIncrementDocNumber();
+      this.renderPreview();
       this.trackDocument();
       window.print();
-      this.maybeIncrementDocNumber();
     });
 
     // Reset / Export / Import
