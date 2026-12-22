@@ -145,7 +145,7 @@ function testLog() {
   logDocument(ss, {
     type: 'document', event: 'generated', user: 'Test User', role: 'Admin',
     docType: 'Invoice', docNumber: 'INV-001', business: 'Test Biz',
-    client: 'Test Client', itemCount: 3, total: '6600', currency: 'KSh',
+    client: 'Test Client', itemCount: 3, taxRate: 16, taxAmount: '910.34', total: '6600', currency: 'KSh',
     timestamp: new Date().toISOString()
   });
   SpreadsheetApp.getUi().alert('✅ Test rows added to Sessions and Documents sheets!');
