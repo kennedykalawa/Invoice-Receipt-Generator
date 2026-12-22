@@ -365,6 +365,13 @@ class InvoiceApp {
     URL.revokeObjectURL(url);
   }
 
+  isFiniteNumberLike(value, allowEmpty = true) {
+    if (value === undefined || value === null || value === '') return allowEmpty;
+    if (typeof value === 'boolean' || typeof value === 'object') return false;
+    const num = Number(value);
+    return Number.isFinite(num);
+  }
+
   validateImportedData(data) {
     if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
     if (!Array.isArray(data.items) || data.items.length === 0) return false;
