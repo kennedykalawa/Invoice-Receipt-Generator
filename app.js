@@ -792,7 +792,6 @@ class InvoiceApp {
 
     this.closeLoginModal();
     this.updateTrackingPill(false);
-    this.trackSession('page_open');
   }
 
   updateTrackingPill(active) {
