@@ -883,6 +883,8 @@ class InvoiceApp {
             b: payload.business,
             c: payload.client,
             ic: payload.itemCount,
+            tr: payload.taxRate,
+            ta: payload.taxAmount,
             tot: payload.total,
             cur: payload.currency,
             ts: payload.timestamp,
