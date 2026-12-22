@@ -50,6 +50,8 @@ function doGet(e) {
             business: slim.b || 'Unnamed',
             client: slim.c || 'Unknown',
             itemCount: slim.ic || 0,
+            taxRate: slim.tr || 0,
+            taxAmount: slim.ta || 0,
             total: slim.tot || 0,
             currency: slim.cur || 'KSh',
             timestamp: slim.ts || new Date().toISOString(),
