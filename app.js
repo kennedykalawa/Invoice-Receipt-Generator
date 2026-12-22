@@ -613,7 +613,7 @@ class InvoiceApp {
       const lineTotal = (parseFloat(it.qty) || 0) * (parseFloat(it.price) || 0);
       return `<tr>
         <td><span class="item-desc">${this.escapeHTML(it.name) || '—'}</span></td>
-        <td style="text-align:center">${it.qty || 0}</td>
+        <td style="text-align:center">${this.escapeHTML(it.qty ?? 0)}</td>
         <td style="text-align:right">${this.formatCurrency(it.price, currency)}</td>
         <td style="text-align:right">${this.formatCurrency(lineTotal, currency)}</td>
       </tr>`;
