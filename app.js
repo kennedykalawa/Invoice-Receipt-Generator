@@ -27,6 +27,53 @@ class InvoiceApp {
     this.init();
   }
 
+  loadFromUrlPayload() {
+    try {
+      const hash = window.location.hash || '';
+      const match = hash.match(/payload=([^&]+)/);
+      if (!match) return;
+
+      const binary = atob(decodeURIComponent(match[1]));
+      const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+      const data = JSON.parse(new TextDecoder().decode(bytes));
+      if (!this.validateImportedData(data)) return;
+
+      const profile = {
+        bizName: data.bizName || '',
+        bizTagline: data.bizTagline || '',
+        bizPhone: data.bizPhone || '',
+        bizEmail: data.bizEmail || '',
+        bizPayment: data.bizPayment || '',
+        currency: data.currency || 'KSh',
+        logoDataUrl: this.isValidLogoDataUrl(data.logoDataUrl) ? data.logoDataUrl : ''
+      };
+      const doc = {
+        fromName: data.fromName || '',
+        toName: data.toName || '',
+        toDetail: data.toDetail || '',
+        docDate: data.docDate || '',
+        docNumber: data.docNumber || '',
+        shipping: data.shipping ?? 0,
+        discount: data.discount ?? 0,
+        taxRate: data.taxRate ?? '',
+        autoIncrement: Boolean(data.autoIncrement),
+        docNotes: data.docNotes || '',
+        items: data.items.map(it => ({
+          name: String(it.name || ''),
+          qty: it.qty === '' || it.qty === undefined ? 1 : Number(it.qty),
+          price: it.price === '' || it.price === undefined ? '' : Number(it.price)
+        })),
+        docType: data.docType || 'Invoice'
+      };
+
+      this.saveStorage(this.STORAGE_KEYS.profile, JSON.stringify(profile));
+      this.saveStorage(this.STORAGE_KEYS.document, JSON.stringify(doc));
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    } catch {
+      // Ignore malformed external payload hashes.
+    }
+  }
+
   getStoredUser() {
     try {
       const raw = sessionStorage.getItem('invoice-user');
@@ -41,6 +88,7 @@ class InvoiceApp {
   init() {
     this.applyTheme(this.state.theme);
     this.initEventListeners();
+    this.loadFromUrlPayload();
     this.loadPersistedData();
     this.checkLogin();
     this.renderItems();
