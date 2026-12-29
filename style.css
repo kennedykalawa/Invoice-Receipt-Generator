@@ -1195,11 +1195,17 @@ body {
 @media print {
   @page {
     size: A4;
-    margin: 1.5cm;
+    margin: 0;
+  }
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
   }
   body,
   [data-theme="dark"] body {
-    background: #ffffff;
+    background: #ffffff !important;
     color: #1a1f2e;
     margin: 0;
     min-height: auto;
@@ -1220,10 +1226,10 @@ body {
     max-width: 100%;
     margin: 0;
     padding: 0;
-    border: none;
-    background: #ffffff;
-    box-shadow: none;
-    border-radius: 0;
+    border: none !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
   }
   .doc-items-wrap { overflow: visible; }
   .doc-items tr,
@@ -1236,13 +1242,14 @@ body {
   }
   #doc-output,
   [data-theme="dark"] #doc-output {
-    padding: 0;
+    padding: 1.5cm;
     width: 100%;
-    min-height: 25.5cm;
+    min-height: 29.7cm;
     display: flex;
     flex-direction: column;
     color: #1a1f2e;
-    background: #ffffff;
+    background: #ffffff !important;
+    box-shadow: none !important;
   }
   .doc-footer {
     margin-top: auto;
