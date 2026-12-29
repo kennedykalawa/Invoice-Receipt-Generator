@@ -50,6 +50,10 @@ class InvoiceApp {
       const doc = {
         fromName: data.fromName || '',
         toName: data.toName || '',
+        toPhone: data.toPhone || '',
+        toEmail: data.toEmail || '',
+        toAddress: data.toAddress || '',
+        deliveryMethod: data.deliveryMethod || '',
         toDetail: data.toDetail || '',
         docDate: data.docDate || '',
         docNumber: data.docNumber || '',
@@ -126,7 +130,8 @@ class InvoiceApp {
     // Form inputs (automatic preview and persistence)
     const formInputs = [
       'biz-name', 'biz-tagline', 'biz-phone', 'biz-email', 'biz-payment',
-      'from-name', 'to-name', 'to-detail', 'doc-date', 'doc-number',
+      'from-name', 'to-name', 'to-phone', 'to-email', 'to-address', 'delivery-method',
+      'to-detail', 'doc-date', 'doc-number',
       'currency', 'shipping', 'discount', 'tax-rate', 'doc-notes'
     ];
 
@@ -288,6 +293,10 @@ class InvoiceApp {
     return {
       fromName: document.getElementById('from-name').value,
       toName: document.getElementById('to-name').value,
+      toPhone: document.getElementById('to-phone')?.value || '',
+      toEmail: document.getElementById('to-email')?.value || '',
+      toAddress: document.getElementById('to-address')?.value || '',
+      deliveryMethod: document.getElementById('delivery-method')?.value || '',
       toDetail: document.getElementById('to-detail').value,
       docDate: document.getElementById('doc-date').value,
       docNumber: document.getElementById('doc-number').value,
@@ -379,6 +388,10 @@ class InvoiceApp {
         const doc = JSON.parse(docRaw);
         document.getElementById('from-name').value = doc.fromName || '';
         document.getElementById('to-name').value = doc.toName || '';
+        if (document.getElementById('to-phone')) document.getElementById('to-phone').value = doc.toPhone || '';
+        if (document.getElementById('to-email')) document.getElementById('to-email').value = doc.toEmail || '';
+        if (document.getElementById('to-address')) document.getElementById('to-address').value = doc.toAddress || '';
+        if (document.getElementById('delivery-method')) document.getElementById('delivery-method').value = doc.deliveryMethod || '';
         document.getElementById('to-detail').value = doc.toDetail || '';
         document.getElementById('doc-date').value = doc.docDate || '';
         document.getElementById('doc-number').value = doc.docNumber || '';
@@ -468,6 +481,10 @@ class InvoiceApp {
         const doc = {
           fromName: data.fromName || '',
           toName: data.toName || '',
+          toPhone: data.toPhone || '',
+          toEmail: data.toEmail || '',
+          toAddress: data.toAddress || '',
+          deliveryMethod: data.deliveryMethod || '',
           toDetail: data.toDetail || '',
           docDate: data.docDate || '',
           docNumber: data.docNumber || '',
@@ -670,6 +687,10 @@ class InvoiceApp {
     const payment  = document.getElementById('biz-payment').value;
     const fromName = document.getElementById('from-name').value || bizName;
     const toName   = document.getElementById('to-name').value || 'Customer';
+    const toPhone  = document.getElementById('to-phone')?.value || '';
+    const toEmail  = document.getElementById('to-email')?.value || '';
+    const toAddr   = document.getElementById('to-address')?.value || '';
+    const delivMethod = document.getElementById('delivery-method')?.value || '';
     const toDetail = document.getElementById('to-detail').value;
     const dateVal  = document.getElementById('doc-date').value;
     const currency = document.getElementById('currency').value || 'KSh';
@@ -750,6 +771,10 @@ class InvoiceApp {
           <div class="doc-party">
             <div class="party-label">To</div>
             <div class="party-name">${this.escapeHTML(toName)}</div>
+            ${toPhone ? `<div class="party-detail">Phone: ${this.escapeHTML(toPhone)}</div>` : ''}
+            ${toEmail ? `<div class="party-detail">Email: ${this.escapeHTML(toEmail)}</div>` : ''}
+            ${toAddr ? `<div class="party-detail">Address: ${this.escapeHTML(toAddr)}</div>` : ''}
+            ${delivMethod ? `<div class="party-detail">Delivery: ${this.escapeHTML(delivMethod)}</div>` : ''}
             ${toDetail ? `<div class="party-detail">${this.escapeHTML(toDetail)}</div>` : ''}
           </div>
         </div>
