@@ -555,105 +555,8 @@ body {
   #doc-output { padding: 20px 16px; }
 }
 
-.doc-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 20px;
-  padding-bottom: 18px;
-  border-bottom: 2px solid #0d7b6e;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
-}
-
-.doc-brand-block {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-width: 0;
-}
-
-.doc-brand-text {
-  min-width: 0;
-}
-
-.doc-logo-img {
-  max-width: 96px;
-  max-height: 70px;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-.doc-header-contact {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  font-size: 12px;
-  color: #4a5568;
-  margin-top: 4px;
-}
-
-.doc-title-block {
-  text-align: right;
-  margin-left: auto;
-}
-
-.doc-title-block .doc-doc-type-row {
-  justify-content: flex-end;
-  margin-bottom: 8px;
-}
-
-.doc-parties-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  margin-bottom: 22px;
-}
-
-.doc-party-box {
-  background: rgba(13, 123, 110, 0.04);
-  border: 1px solid #d1dce8;
-  border-radius: 8px;
-  padding: 12px 14px;
-  font-size: 13px;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.doc-party-box .party-label {
-  color: #0d7b6e;
-  font-weight: 700;
-  margin-bottom: 4px;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: .8px;
-}
-
-.doc-party-box .party-name {
-  font-weight: 700;
-  color: #1a1f2e;
-  font-size: 14px;
-  margin-bottom: 2px;
-}
-
-.doc-party-box .party-detail {
-  color: #4a5568;
-  margin-top: 2px;
-  line-height: 1.4;
-}
-
-@media (max-width: 560px) {
-  .doc-title-block {
-    text-align: left;
-    margin-left: 0;
-  }
-  .doc-title-block .doc-doc-type-row {
-    justify-content: flex-start;
-  }
-  .doc-parties-grid {
-    grid-template-columns: 1fr;
-  }
-}
+.doc-logo-area { text-align: center; margin-bottom: 24px; }
+.doc-logo-img { max-width: 130px; max-height: 80px; object-fit: contain; }
 
 .doc-company-name {
   font-family: 'DM Sans', sans-serif;
@@ -700,13 +603,13 @@ body {
 .doc-meta-date { font-size: 13px; color: #4a5568; }
 .doc-meta-date strong { display: block; font-size: 14px; color: #1a1f2e; }
 
-.doc-from-to { display: flex; gap: 40px; flex-wrap: wrap; }
+.doc-from-to { display: flex; gap: 28px; flex-wrap: wrap; max-width: 100%; }
 
 @media (max-width: 480px) {
   .doc-from-to { gap: 18px; }
 }
 
-.doc-party { font-size: 13px; }
+.doc-party { font-size: 13px; min-width: 0; overflow-wrap: anywhere; }
 .doc-party .party-label {
   color: #4a5568;
   margin-bottom: 3px;
