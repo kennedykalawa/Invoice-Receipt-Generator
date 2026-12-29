@@ -1150,6 +1150,13 @@ body {
   .track-pill { display: none !important; }
   .cols { display: block; }
   .doc-items-wrap { overflow: visible; }
+  .doc-items tr,
+  .doc-totals,
+  .doc-notes,
+  .doc-payment-footer {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
   .preview-card {
     background: #ffffff;
     box-shadow: none;

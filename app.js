@@ -185,8 +185,16 @@ class InvoiceApp {
       this.maybeIncrementDocNumber();
       this.renderPreview();
       this.trackDocument();
+      const prevTitle = document.title;
+      const docNum = (document.getElementById('doc-number')?.value || this.state.docType).trim();
+      const toName = (document.getElementById('to-name')?.value || '').trim();
+      document.title = toName ? `${docNum} - ${toName}` : docNum;
       window.print();
+      document.title = prevTitle;
     });
+
+    const whatsappBtn = document.getElementById('btn-share-whatsapp');
+    if (whatsappBtn) whatsappBtn.addEventListener('click', () => this.shareOnWhatsApp());
 
     // Reset / Export / Import
     const resetBtn = document.getElementById('btn-reset');
@@ -528,10 +536,37 @@ class InvoiceApp {
         alert('Unsupported image format.');
         return;
       }
-      this.state.logoDataUrl = result;
-      this.updateLogoPreviewUI();
-      this.renderPreview();
-      this.persistData();
+
+      // Keep SVG logos as-is, but downscale raster uploads so localStorage stays lightweight.
+      if (file.type === 'image/svg+xml') {
+        this.state.logoDataUrl = result;
+        this.updateLogoPreviewUI();
+        this.renderPreview();
+        this.persistData();
+        return;
+      }
+
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 260;
+        const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        this.state.logoDataUrl = canvas.toDataURL('image/png');
+        this.updateLogoPreviewUI();
+        this.renderPreview();
+        this.persistData();
+      };
+      img.onerror = () => {
+        this.state.logoDataUrl = result;
+        this.updateLogoPreviewUI();
+        this.renderPreview();
+        this.persistData();
+      };
+      img.src = result;
     };
     reader.readAsDataURL(file);
   }
@@ -784,7 +819,36 @@ class InvoiceApp {
   }
 
   isValidLogoDataUrl(url) {
-    return typeof url === 'string' && /^data:image\/(png|jpe?g|gif|webp|svg\+xml);base64,/i.test(url);
+    if (typeof url !== 'string') return false;
+    return (
+      /^data:image\/(png|jpe?g|gif|webp|svg\+xml);base64,/i.test(url) ||
+      /^https:\/\/.+/i.test(url)
+    );
+  }
+
+  shareOnWhatsApp() {
+    const bizName = (document.getElementById('biz-name')?.value || 'Business').trim();
+    const docNum = (document.getElementById('doc-number')?.value || this.state.docType).trim();
+    const toName = (document.getElementById('to-name')?.value || 'Customer').trim();
+    const currency = document.getElementById('currency')?.value || 'KSh';
+    const payment = (document.getElementById('biz-payment')?.value || '').trim();
+    const { total } = this.calculateTotals();
+
+    const itemLines = this.state.items
+      .filter((it) => (it.name || '').trim())
+      .map((it) => `• ${it.name} x${it.qty || 1} — ${currency} ${((parseFloat(it.qty) || 0) * (parseFloat(it.price) || 0)).toLocaleString()}`);
+
+    const lines = [
+      `*${bizName} — ${this.state.docType} #${docNum}*`,
+      `For: ${toName}`,
+      '',
+      ...itemLines,
+      '',
+      `*Total: ${currency} ${total.toLocaleString()}*`,
+      payment ? `Payment: ${payment}` : null,
+    ].filter((l) => l !== null);
+
+    window.open(`https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
   }
 
   escapeHTML(str) {
