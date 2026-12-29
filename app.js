@@ -730,9 +730,10 @@ class InvoiceApp {
         ${email ? `<div><strong>Email:</strong> ${this.escapeHTML(email)}</div>` : ''}
       </div>` : '';
 
+    const shippingLabel = delivMethod ? `Delivery (${this.escapeHTML(delivMethod)})` : 'Shipping';
     const shippingRow = shipping > 0
-      ? `<tr><td class="doc-totals-label">Shipping</td><td>${this.formatCurrency(shipping, currency)}</td></tr>`
-      : `<tr><td class="doc-totals-label">Shipping</td><td>FREE</td></tr>`;
+      ? `<tr><td class="doc-totals-label">${shippingLabel}</td><td>${this.formatCurrency(shipping, currency)}</td></tr>`
+      : `<tr><td class="doc-totals-label">${shippingLabel}</td><td>FREE</td></tr>`;
     const discountRow = discount > 0
       ? `<tr><td class="doc-totals-label">Discount</td><td>-${this.formatCurrency(discount, currency)}</td></tr>`
       : '';
@@ -746,37 +747,46 @@ class InvoiceApp {
     const footerMsg = isReceipt ? 'Thank you for your payment!' : 'Thank you for your order!';
 
     document.getElementById('doc-output').innerHTML = `
-      <div class="doc-logo-area">
-        ${logoHtml}
-        <div class="doc-company-name">${this.escapeHTML(bizName)}</div>
-        ${tagline ? `<div class="doc-tagline">${this.escapeHTML(tagline)}</div>` : ''}
-      </div>
+      <div class="doc-top-bar"></div>
+      <div class="doc-pro-header">
+        <div class="doc-pro-brand">
+          ${logoHtml}
+          <div>
+            <div class="doc-company-name">${this.escapeHTML(bizName)}</div>
+            ${tagline ? `<div class="doc-tagline">${this.escapeHTML(tagline)}</div>` : ''}
+            ${(phone || email) ? `
+              <div class="doc-pro-contact">
+                ${phone ? `<span>${this.escapeHTML(phone)}</span>` : ''}
+                ${phone && email ? `<span>·</span>` : ''}
+                ${email ? `<span>${this.escapeHTML(email)}</span>` : ''}
+              </div>` : ''}
+          </div>
+        </div>
 
-      ${contactBar}
-
-      <div class="doc-meta">
-        <div>
+        <div class="doc-pro-badge-col">
           <div class="doc-doc-type-row">
-            <div class="doc-doc-type">${this.state.docType}</div>
+            <div class="doc-doc-type">${this.escapeHTML(this.state.docType.toUpperCase())}</div>
             ${paidBadge}
           </div>
+          <div class="doc-order-id"><strong>#${this.escapeHTML(docNum)}</strong></div>
           <div class="doc-meta-date">${dateStr}</div>
-          <div class="doc-order-id" style="margin-top:6px"><strong>#${this.escapeHTML(docNum)}</strong></div>
         </div>
-        <div class="doc-from-to">
-          <div class="doc-party">
-            <div class="party-label">From</div>
-            <div class="party-name">${this.escapeHTML(fromName)}</div>
-          </div>
-          <div class="doc-party">
-            <div class="party-label">${isReceipt ? 'Received From' : 'To'}</div>
-            <div class="party-name">${this.escapeHTML(toName)}</div>
-            ${toPhone ? `<div class="party-detail">Phone: ${this.escapeHTML(toPhone)}</div>` : ''}
-            ${toEmail ? `<div class="party-detail">Email: ${this.escapeHTML(toEmail)}</div>` : ''}
-            ${toAddr ? `<div class="party-detail">Address: ${this.escapeHTML(toAddr)}</div>` : ''}
-            ${delivMethod ? `<div class="party-detail">Delivery: ${this.escapeHTML(delivMethod)}</div>` : ''}
-            ${toDetail ? `<div class="party-detail">${this.escapeHTML(toDetail)}</div>` : ''}
-          </div>
+      </div>
+
+      <div class="doc-pro-parties">
+        <div class="doc-party">
+          <div class="party-label">${isReceipt ? 'Received From' : 'Bill To'}</div>
+          <div class="party-name">${this.escapeHTML(toName)}</div>
+          ${toPhone ? `<div class="party-detail">${this.escapeHTML(toPhone)}</div>` : ''}
+          ${toEmail ? `<div class="party-detail">${this.escapeHTML(toEmail)}</div>` : ''}
+          ${toDetail ? `<div class="party-detail">${this.escapeHTML(toDetail)}</div>` : ''}
+        </div>
+
+        <div class="doc-party">
+          <div class="party-label">From &amp; Delivery</div>
+          <div class="party-name">${this.escapeHTML(fromName)}</div>
+          ${delivMethod ? `<div class="party-detail">Method: ${this.escapeHTML(delivMethod)}</div>` : ''}
+          ${toAddr ? `<div class="party-detail">Address: ${this.escapeHTML(toAddr)}</div>` : ''}
         </div>
       </div>
 

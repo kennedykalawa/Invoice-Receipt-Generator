@@ -555,8 +555,69 @@ body {
   #doc-output { padding: 20px 16px; }
 }
 
+.doc-top-bar {
+  height: 4px;
+  background: linear-gradient(90deg, #0d7b6e 0%, #2563eb 100%);
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+.doc-pro-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #d1dce8;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.doc-pro-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.doc-pro-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+  color: #4a5568;
+  margin-top: 4px;
+}
+
+.doc-pro-badge-col {
+  text-align: right;
+  margin-left: auto;
+}
+
+.doc-pro-badge-col .doc-doc-type-row {
+  justify-content: flex-end;
+  margin-bottom: 6px;
+}
+
+.doc-pro-badge-col .doc-order-id {
+  margin-bottom: 2px;
+}
+
+.doc-pro-parties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+@media (max-width: 520px) {
+  .doc-pro-badge-col { text-align: left; margin-left: 0; }
+  .doc-pro-badge-col .doc-doc-type-row { justify-content: flex-start; }
+  .doc-pro-parties { grid-template-columns: 1fr; gap: 14px; }
+}
+
 .doc-logo-area { text-align: center; margin-bottom: 24px; }
-.doc-logo-img { max-width: 130px; max-height: 80px; object-fit: contain; }
+.doc-logo-img { max-width: 88px; max-height: 64px; object-fit: contain; flex-shrink: 0; }
 
 .doc-company-name {
   font-family: 'DM Sans', sans-serif;
