@@ -1194,13 +1194,15 @@ body {
 /* ── PRINT ── */
 @media print {
   @page {
-    margin: 0;
+    size: A4;
+    margin: 1.5cm;
   }
   body,
   [data-theme="dark"] body {
-    background: white;
+    background: #ffffff;
     color: #1a1f2e;
-    margin: 1.6cm;
+    margin: 0;
+    min-height: auto;
   }
   .form-card,
   .preview-label,
@@ -1210,25 +1212,41 @@ body {
   .modal-overlay,
   .theme-toggle,
   .track-pill { display: none !important; }
-  .cols { display: block; }
-  .doc-items-wrap { overflow: visible; }
-  .doc-items tr,
-  .doc-totals,
-  .doc-notes,
-  .doc-payment-footer {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
+  .app-wrap,
+  .cols,
   .preview-card {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
     background: #ffffff;
     box-shadow: none;
     border-radius: 0;
   }
+  .doc-items-wrap { overflow: visible; }
+  .doc-items tr,
+  .doc-totals,
+  .doc-notes,
+  .doc-footer,
+  .doc-payment-footer {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
   #doc-output,
   [data-theme="dark"] #doc-output {
     padding: 0;
+    width: 100%;
+    min-height: 25.5cm;
+    display: flex;
+    flex-direction: column;
     color: #1a1f2e;
     background: #ffffff;
+  }
+  .doc-footer {
+    margin-top: auto;
+    padding-top: 18px;
   }
   [data-theme="dark"] .doc-default-logo,
   [data-theme="dark"] .doc-doc-type {
