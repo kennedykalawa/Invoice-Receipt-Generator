@@ -746,37 +746,45 @@ class InvoiceApp {
     const footerMsg = isReceipt ? 'Thank you for your payment!' : 'Thank you for your order!';
 
     document.getElementById('doc-output').innerHTML = `
-      <div class="doc-logo-area">
-        ${logoHtml}
-        <div class="doc-company-name">${this.escapeHTML(bizName)}</div>
-        ${tagline ? `<div class="doc-tagline">${this.escapeHTML(tagline)}</div>` : ''}
-      </div>
+      <div class="doc-header">
+        <div class="doc-brand-block">
+          ${logoHtml}
+          <div class="doc-brand-text">
+            <div class="doc-company-name">${this.escapeHTML(bizName)}</div>
+            ${tagline ? `<div class="doc-tagline">${this.escapeHTML(tagline)}</div>` : ''}
+            ${(phone || email) ? `
+              <div class="doc-header-contact">
+                ${phone ? `<span>${this.escapeHTML(phone)}</span>` : ''}
+                ${phone && email ? `<span>·</span>` : ''}
+                ${email ? `<span>${this.escapeHTML(email)}</span>` : ''}
+              </div>` : ''}
+          </div>
+        </div>
 
-      ${contactBar}
-
-      <div class="doc-meta">
-        <div>
+        <div class="doc-title-block">
           <div class="doc-doc-type-row">
-            <div class="doc-doc-type">${this.state.docType}</div>
+            <div class="doc-doc-type ${isReceipt ? 'is-receipt' : ''}">${this.escapeHTML(this.state.docType.toUpperCase())}</div>
             ${paidBadge}
           </div>
-          <div class="doc-meta-date">${dateStr}</div>
-          <div class="doc-order-id" style="margin-top:6px"><strong>#${this.escapeHTML(docNum)}</strong></div>
+          <div class="doc-order-id"><strong>#${this.escapeHTML(docNum)}</strong></div>
+          <div class="doc-meta-date">Date: <strong>${dateStr}</strong></div>
         </div>
-        <div class="doc-from-to">
-          <div class="doc-party">
-            <div class="party-label">From</div>
-            <div class="party-name">${this.escapeHTML(fromName)}</div>
-          </div>
-          <div class="doc-party">
-            <div class="party-label">To</div>
-            <div class="party-name">${this.escapeHTML(toName)}</div>
-            ${toPhone ? `<div class="party-detail">Phone: ${this.escapeHTML(toPhone)}</div>` : ''}
-            ${toEmail ? `<div class="party-detail">Email: ${this.escapeHTML(toEmail)}</div>` : ''}
-            ${toAddr ? `<div class="party-detail">Address: ${this.escapeHTML(toAddr)}</div>` : ''}
-            ${delivMethod ? `<div class="party-detail">Delivery: ${this.escapeHTML(delivMethod)}</div>` : ''}
-            ${toDetail ? `<div class="party-detail">${this.escapeHTML(toDetail)}</div>` : ''}
-          </div>
+      </div>
+
+      <div class="doc-parties-grid">
+        <div class="doc-party-box">
+          <div class="party-label">${isReceipt ? 'Received From' : 'Bill To'}</div>
+          <div class="party-name">${this.escapeHTML(toName)}</div>
+          ${toPhone ? `<div class="party-detail">Phone: ${this.escapeHTML(toPhone)}</div>` : ''}
+          ${toEmail ? `<div class="party-detail">Email: ${this.escapeHTML(toEmail)}</div>` : ''}
+          ${toDetail ? `<div class="party-detail">${this.escapeHTML(toDetail)}</div>` : ''}
+        </div>
+
+        <div class="doc-party-box">
+          <div class="party-label">Issued By &amp; Delivery</div>
+          <div class="party-name">${this.escapeHTML(fromName)}</div>
+          ${delivMethod ? `<div class="party-detail">Method: ${this.escapeHTML(delivMethod)}</div>` : ''}
+          ${toAddr ? `<div class="party-detail">Address: ${this.escapeHTML(toAddr)}</div>` : ''}
         </div>
       </div>
 
